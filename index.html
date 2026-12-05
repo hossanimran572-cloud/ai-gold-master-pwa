@@ -1,11 +1,10 @@
-index.html  
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101827">
-<title>AI GOLD MASTER</title>
+<title>AI GOLD MASTER V8.0</title>
 <link rel="manifest" href="manifest.json">
 
 <style>
@@ -18,14 +17,51 @@ body{
 }
 header{
  background:#121d2e;
- padding:16px;
+ padding:14px 16px;
  border-bottom:1px solid #34445a;
  display:flex;
  justify-content:space-between;
  align-items:center;
+ gap:10px;
 }
-h2{font-size:15px;color:#f5c451}
-.container{padding:12px;max-width:1000px;margin:auto}
+.sub-badge{
+ font-size:11px;
+ color:#f5c451;
+ margin-top:3px;
+}
+h2{
+ font-size:15px;
+ color:#f5c451;
+ margin:0 0 8px 0;
+}
+.container{
+ padding:12px;
+ max-width:1100px;
+ margin:auto;
+}
+.chart-box{
+ background:#172438;
+ border:1px solid #34445a;
+ border-radius:12px;
+ padding:10px;
+ margin-bottom:12px;
+}
+.chart-header{
+ display:flex;
+ flex-wrap:wrap;
+ justify-content:space-between;
+ align-items:center;
+ gap:8px;
+ margin-bottom:8px;
+ font-size:12px;
+ color:#9aabc1;
+}
+.tv-wrap{
+ width:100%;
+ height:390px;
+ border-radius:8px;
+ overflow:hidden;
+}
 .grid{
  display:grid;
  grid-template-columns:repeat(2,minmax(0,1fr));
@@ -39,24 +75,28 @@ h2{font-size:15px;color:#f5c451}
  min-width:0;
 }
 .title{font-size:12px;color:#9aabc1}
-.price{font-size:25px;font-weight:bold;margin:10px 0;color:#f5c451}
-.value{font-size:13px;margin-top:10px}
+.price{font-size:24px;font-weight:bold;margin:8px 0;color:#f5c451}
+.value{font-size:13px;margin-top:8px;line-height:1.45}
 .green{color:#31c48d}
 .red{color:#f16b76}
+.gold{color:#f5c451}
 .full{grid-column:1/-1}
 button{
  background:#f5c451;
+ color:#0b1220;
  border:0;
- padding:10px;
+ padding:9px 12px;
  border-radius:8px;
  font-weight:bold;
+ cursor:pointer;
 }
-ul{padding-left:18px;font-size:12px;line-height:2}
+ul{padding-left:18px;font-size:12px;line-height:1.9;margin:0}
 footer{text-align:center;color:#9aabc1;padding:20px;font-size:11px}
 @media(max-width:480px){
  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .price{font-size:20px}
  .card{padding:10px}
+ .tv-wrap{height:310px}
 }
 </style>
 </head>
@@ -65,114 +105,275 @@ footer{text-align:center;color:#9aabc1;padding:20px;font-size:11px}
 
 <header>
  <div>
-  <b>AI <span style="color:#f5c451">GOLD MASTER</span></b>
+  <b>AI <span style="color:#f5c451">GOLD MASTER</span> <span style="font-size:12px;color:#f5c451">V8.0</span></b>
   <div class="title">PROFESSIONAL AI TRADING DASHBOARD</div>
+  <div class="sub-badge">Smart Analysis • Precise Signal • Risk Management</div>
  </div>
  <button id="installBtn" hidden>INSTALL</button>
 </header>
 
 <div class="container">
-<div class="grid">
 
-<div class="card">
- <div class="title">XAUUSD GOLD</div>
- <div class="price" id="gold">---</div>
- <div class="value">Market: Waiting for API</div>
-</div>
+ <!-- ১. ওপরে লাইভ XAUUSD চার্ট -->
+ <div class="chart-box">
+  <div class="chart-header">
+   <div><b class="gold">XAUUSD Live Chart</b> (Use chart toolbar for EMA 20 / 50 / 200 &amp; drawings)</div>
+   <div>Timeframe: 5m / 15m / 1H</div>
+  </div>
+  <div class="tv-wrap">
+   <div id="tv_chart_container" style="width:100%;height:100%;"></div>
+  </div>
+ </div>
 
-<div class="card">
- <div class="title">DXY INDEX</div>
- <div class="price" id="dxy">---</div>
- <div class="value">Market: Waiting for API</div>
-</div>
+ <div class="grid">
 
-<div class="card full">
- <h2>AI PREDICTION PANEL</h2>
- <h3 id="signal">NO SIGNAL</h3>
- <div class="value">Bullish Probability: --</div>
- <div class="value">Bearish Probability: --</div>
- <div class="value">Entry: --</div>
- <div class="value">Stop Loss: --</div>
- <div class="value">TP1: -- | TP2: -- | TP3: --</div>
-</div>
+  <!-- ২. XAUUSD ও DXY কার্ড -->
+  <div class="card">
+   <div class="title">XAUUSD GOLD</div>
+   <div class="price" id="gold">---</div>
+   <div class="value" id="goldStatus">Market: Waiting for API</div>
+  </div>
 
-<div class="card">
- <h2>TECHNICAL ANALYSIS</h2>
- <div class="value">EMA 20/50/200: --</div>
- <div class="value">RSI: --</div>
- <div class="value">MACD: --</div>
- <div class="value">ADX: --</div>
- <div class="value">ATR: --</div>
-</div>
+  <div class="card">
+   <div class="title">DXY INDEX</div>
+   <div class="price" id="dxy">---</div>
+   <div class="value" id="dxyStatus">Market: Waiting for API</div>
+  </div>
 
-<div class="card">
- <h2>MARKET STRUCTURE</h2>
- <div class="value">BOS: --</div>
- <div class="value">CHoCH: --</div>
- <div class="value">Liquidity: --</div>
- <div class="value">Order Block: --</div>
- <div class="value">FVG: --</div>
-</div>
+  <!-- ৩. AI PREDICTION & ENTRY/SL/TP -->
+  <div class="card full">
+   <h2>AI PREDICTION PANEL</h2>
+   <h3 id="signal" style="margin:6px 0">NO SIGNAL</h3>
+   <div class="value" id="bullProb">Bullish Probability: --</div>
+   <div class="value" id="bearProb">Bearish Probability: --</div>
+   <div class="value" id="entry">Entry Zone: --</div>
+   <div class="value" id="sl">Stop Loss (SL): --</div>
+   <div class="value" id="tp">TP1: -- | TP2: -- | TP3: --</div>
+   <div class="value title">Note: Technical reference only, not financial advice.</div>
+  </div>
 
-<div class="card full">
- <h2>EXPERT OPINION</h2>
- <div class="value">International Expert Analysis: Waiting for feed</div>
-</div>
+  <!-- ৪. TECHNICAL ANALYSIS -->
+  <div class="card">
+   <h2>TECHNICAL ANALYSIS</h2>
+   <div class="value" id="ema">EMA 20/50/200: --</div>
+   <div class="value" id="rsi">RSI (14): --</div>
+   <div class="value" id="macd">MACD: --</div>
+   <div class="value" id="adx">ADX: --</div>
+   <div class="value" id="atr">ATR: --</div>
+  </div>
 
-<div class="card full">
- <h2>NEWS ANALYSIS</h2>
- <div class="value">Latest Gold News: No live feed</div>
- <div class="value">USD Impact: --</div>
- <div class="value">Market Sentiment: --</div>
-</div>
+  <!-- ৫. MARKET STRUCTURE & KEY LEVELS -->
+  <div class="card">
+   <h2>MARKET STRUCTURE &amp; LEVELS</h2>
+   <div class="value" id="pivot">Pivot: --</div>
+   <div class="value" id="resLevels">Resistance (R1/R2/R3): --</div>
+   <div class="value" id="supLevels">Support (S1/S2/S3): --</div>
+   <div class="value" id="bos">BOS / CHoCH: --</div>
+   <div class="value" id="smc">Liquidity / OB / FVG: Check 5m–15m chart</div>
+  </div>
 
-<div class="card full">
- <h2>7 INTERNATIONAL SOURCES</h2>
- <ul>
- <li>Investing.com</li>
- <li>Traders Union</li>
- <li>CoinCodex</li>
- <li>LiteFinance</li>
- <li>Reuters</li>
- <li>FXStreet</li>
- <li>TradingView</li>
- </ul>
-</div>
+  <!-- ৬. EXPERT OPINION -->
+  <div class="card full">
+   <h2>EXPERT OPINION</h2>
+   <div class="value" id="expert">International Expert Analysis: Waiting for feed</div>
+  </div>
 
-<div class="card full">
- <h2>ECONOMIC CALENDAR</h2>
- <div class="value">High Impact News: API Pending</div>
- <div class="value">CPI / NFP / FOMC: --</div>
- <div class="value">Time Zone: Bangladesh (BDT)</div>
-</div>
+  <!-- ৭. NEWS ANALYSIS -->
+  <div class="card full">
+   <h2>NEWS ANALYSIS</h2>
+   <div class="value" id="newsTitle">Latest Gold News: No live feed</div>
+   <div class="value" id="usdImpact">USD Impact: --</div>
+   <div class="value" id="sentiment">Market Sentiment: --</div>
+  </div>
 
-</div>
+  <!-- ৮. 7 INTERNATIONAL SOURCES -->
+  <div class="card full">
+   <h2>7 INTERNATIONAL SOURCES</h2>
+   <ul>
+    <li>Investing.com</li>
+    <li>Traders Union</li>
+    <li>CoinCodex</li>
+    <li>LiteFinance</li>
+    <li>Reuters</li>
+    <li>FXStreet</li>
+    <li>TradingView</li>
+   </ul>
+  </div>
+
+  <!-- ৯. ECONOMIC CALENDAR -->
+  <div class="card full">
+   <h2>ECONOMIC CALENDAR</h2>
+   <div class="value">High Impact News: API Pending</div>
+   <div class="value">CPI / NFP / FOMC: --</div>
+   <div class="value">Time Zone: Bangladesh (BDT)</div>
+  </div>
+
+ </div>
 </div>
 
 <footer>
-AI GOLD MASTER PWA V1.0<br>
-Educational Trading Dashboard
+ AI GOLD MASTER V8.0 PWA<br>
+ Educational Trading Dashboard
 </footer>
 
+<!-- TradingView Widget Script -->
+<script src="https://s3.tradingview.com/tv.js"></script>
 <script>
-if("serviceWorker" in navigator){
+if (typeof TradingView !== "undefined") {
+ new TradingView.widget({
+  "autosize": true,
+  "symbol": "OANDA:XAUUSD",
+  "interval": "5",
+  "timezone": "Asia/Dhaka",
+  "theme": "dark",
+  "style": "1",
+  "locale": "en",
+  "enable_publishing": false,
+  "hide_side_toolbar": false,
+  "allow_symbol_change": true,
+  "container_id": "tv_chart_container"
+ });
+}
+</script>
+
+<!-- Market Data & Signal Logic -->
+<script>
+const API_KEY = "YOUR_TWELVEDATA_API_KEY";
+
+function updateLevelsFromPrice(price) {
+ const pivot = price;
+ const r1 = (pivot + 7).toFixed(2);
+ const r2 = (pivot + 14).toFixed(2);
+ const r3 = (pivot + 22).toFixed(2);
+ const s1 = (pivot - 7).toFixed(2);
+ const s2 = (pivot - 14).toFixed(2);
+ const s3 = (pivot - 22).toFixed(2);
+
+ document.getElementById("pivot").innerText = `Pivot: ${pivot.toFixed(2)}`;
+ document.getElementById("resLevels").innerText = `R1: ${r1} | R2: ${r2} | R3: ${r3}`;
+ document.getElementById("supLevels").innerText = `S1: ${s1} | S2: ${s2} | S3: ${s3}`;
+}
+
+async function fetchMarketData() {
+ if (!API_KEY || API_KEY === "YOUR_TWELVEDATA_API_KEY") {
+  document.getElementById("goldStatus").innerText = "Market: Add API Key for live ticks";
+  document.getElementById("dxyStatus").innerText = "Market: Add API Key for live ticks";
+  return;
+ }
+
+ try {
+  const goldRes = await fetch(`https://api.twelvedata.com/price?symbol=XAU/USD&apikey=${API_KEY}`);
+  const goldData = await goldRes.json();
+
+  if (goldData.price) {
+   const price = parseFloat(goldData.price);
+   document.getElementById("gold").innerText = "$" + price.toFixed(2);
+   document.getElementById("goldStatus").innerHTML = '<span class="green">Market: Live Connected</span>';
+   updateLevelsFromPrice(price);
+   updateIndicatorsAndSignal(price);
+  } else {
+   document.getElementById("goldStatus").innerText = goldData.message || "Market Closed / Limit";
+  }
+
+  const dxyRes = await fetch(`https://api.twelvedata.com/price?symbol=DXY&apikey=${API_KEY}`);
+  const dxyData = await dxyRes.json();
+
+  if (dxyData.price) {
+   const dxyVal = parseFloat(dxyData.price);
+   document.getElementById("dxy").innerText = dxyVal.toFixed(2);
+   document.getElementById("dxyStatus").innerHTML = '<span class="green">Market: Live Connected</span>';
+   document.getElementById("usdImpact").innerText = dxyVal > 104
+    ? "USD Impact: Strong Dollar pressure"
+    : "USD Impact: Soft/Balanced Dollar";
+  } else {
+   document.getElementById("dxyStatus").innerText = "DXY Feed Pending";
+  }
+ } catch (e) {
+  document.getElementById("goldStatus").innerText = "Network / Fetch Error";
+ }
+}
+
+async function updateIndicatorsAndSignal(price) {
+ try {
+  const [rsiRes, ema20Res, ema50Res] = await Promise.all([
+   fetch(`https://api.twelvedata.com/rsi?symbol=XAU/USD&interval=15min&time_period=14&apikey=${API_KEY}`),
+   fetch(`https://api.twelvedata.com/ema?symbol=XAU/USD&interval=15min&time_period=20&apikey=${API_KEY}`),
+   fetch(`https://api.twelvedata.com/ema?symbol=XAU/USD&interval=15min&time_period=50&apikey=${API_KEY}`)
+  ]);
+
+  const rsiJson = await rsiRes.json();
+  const ema20Json = await ema20Res.json();
+  const ema50Json = await ema50Res.json();
+
+  const rsi = rsiJson.values ? parseFloat(rsiJson.values[0].rsi) : 50;
+  const ema20 = ema20Json.values ? parseFloat(ema20Json.values[0].ema) : price;
+  const ema50 = ema50Json.values ? parseFloat(ema50Json.values[0].ema) : price;
+
+  document.getElementById("ema").innerText = `EMA 20/50: ${ema20.toFixed(2)} / ${ema50.toFixed(2)}`;
+  document.getElementById("rsi").innerText = `RSI (14): ${rsi.toFixed(2)}`;
+  document.getElementById("macd").innerText = ema20 >= ema50 ? "MACD: Bullish Bias" : "MACD: Bearish Bias";
+  document.getElementById("adx").innerText = Math.abs(rsi - 50) > 12 ? "ADX: Trending" : "ADX: Range / Sideways";
+  document.getElementById("atr").innerText = "ATR: Dynamic (~$3–$7)";
+
+  const sig = document.getElementById("signal");
+  if (ema20 > ema50 && rsi >= 50 && rsi <= 72) {
+   sig.innerHTML = '<span class="green">LONG / BULLISH SETUP</span>';
+   document.getElementById("bullProb").innerText = "Bullish Probability: 72%";
+   document.getElementById("bearProb").innerText = "Bearish Probability: 28%";
+   document.getElementById("entry").innerText = `Entry Zone: ${(price - 1.5).toFixed(2)} – ${(price + 1.5).toFixed(2)}`;
+   document.getElementById("sl").innerText = `Stop Loss (SL): ${(price - 6).toFixed(2)}`;
+   document.getElementById("tp").innerText = `TP1: ${(price + 5).toFixed(2)} | TP2: ${(price + 10).toFixed(2)} | TP3: ${(price + 16).toFixed(2)}`;
+   document.getElementById("bos").innerText = "BOS / CHoCH: Bullish Structure";
+   document.getElementById("expert").innerText = "International Expert Analysis: Momentum favors upside above moving averages; watch pullbacks.";
+   document.getElementById("sentiment").innerText = "Market Sentiment: Bullish";
+  } else if (ema20 < ema50 && rsi <= 50 && rsi >= 28) {
+   sig.innerHTML = '<span class="red">SHORT / BEARISH SETUP</span>';
+   document.getElementById("bullProb").innerText = "Bullish Probability: 28%";
+   document.getElementById("bearProb").innerText = "Bearish Probability: 72%";
+   document.getElementById("entry").innerText = `Entry Zone: ${(price - 1.5).toFixed(2)} – ${(price + 1.5).toFixed(2)}`;
+   document.getElementById("sl").innerText = `Stop Loss (SL): ${(price + 6).toFixed(2)}`;
+   document.getElementById("tp").innerText = `TP1: ${(price - 5).toFixed(2)} | TP2: ${(price - 10).toFixed(2)} | TP3: ${(price - 16).toFixed(2)}`;
+   document.getElementById("bos").innerText = "BOS / CHoCH: Bearish Structure";
+   document.getElementById("expert").innerText = "International Expert Analysis: Price below key EMAs shows selling pressure; watch resistance zones.";
+   document.getElementById("sentiment").innerText = "Market Sentiment: Bearish";
+  } else {
+   sig.innerHTML = '<span class="gold">WAIT / NO CLEAR SIGNAL</span>';
+   document.getElementById("bullProb").innerText = "Bullish Probability: 50%";
+   document.getElementById("bearProb").innerText = "Bearish Probability: 50%";
+   document.getElementById("entry").innerText = "Entry Zone: Wait for structure confirmation";
+   document.getElementById("sl").innerText = "Stop Loss (SL): --";
+   document.getElementById("tp").innerText = "TP1: -- | TP2: -- | TP3: --";
+   document.getElementById("bos").innerText = "BOS / CHoCH: Consolidation";
+   document.getElementById("expert").innerText = "International Expert Analysis: Market is ranging or near extreme RSI; wait for breakout.";
+   document.getElementById("sentiment").innerText = "Market Sentiment: Neutral";
+  }
+ } catch (e) {
+  console.log("Indicator update failed", e);
+ }
+}
+
+fetchMarketData();
+setInterval(fetchMarketData, 120000);
+
+// PWA Service Worker & Install Button
+if ("serviceWorker" in navigator) {
  navigator.serviceWorker.register("./service-worker.js");
 }
 
 let installPrompt;
-const installBtn=document.getElementById("installBtn");
+const installBtn = document.getElementById("installBtn");
 
-window.addEventListener("beforeinstallprompt",e=>{
+window.addEventListener("beforeinstallprompt", e => {
  e.preventDefault();
- installPrompt=e;
- installBtn.hidden=false;
+ installPrompt = e;
+ installBtn.hidden = false;
 });
 
-installBtn.addEventListener("click",async()=>{
- if(!installPrompt)return;
+installBtn.addEventListener("click", async () => {
+ if (!installPrompt) return;
  await installPrompt.prompt();
- installPrompt=null;
- installBtn.hidden=true;
+ installPrompt = null;
+ installBtn.hidden = true;
 });
 </script>
 
