@@ -1,0 +1,180 @@
+index.html  
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>AI GOLD MASTER</title>
+<link rel="manifest" href="manifest.json">
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#0b1220;
+ color:#fff;
+ font-family:Arial,sans-serif;
+}
+header{
+ background:#121d2e;
+ padding:16px;
+ border-bottom:1px solid #34445a;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+}
+h2{font-size:15px;color:#f5c451}
+.container{padding:12px;max-width:1000px;margin:auto}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:10px;
+}
+.card{
+ background:#172438;
+ border:1px solid #34445a;
+ border-radius:12px;
+ padding:13px;
+ min-width:0;
+}
+.title{font-size:12px;color:#9aabc1}
+.price{font-size:25px;font-weight:bold;margin:10px 0;color:#f5c451}
+.value{font-size:13px;margin-top:10px}
+.green{color:#31c48d}
+.red{color:#f16b76}
+.full{grid-column:1/-1}
+button{
+ background:#f5c451;
+ border:0;
+ padding:10px;
+ border-radius:8px;
+ font-weight:bold;
+}
+ul{padding-left:18px;font-size:12px;line-height:2}
+footer{text-align:center;color:#9aabc1;padding:20px;font-size:11px}
+@media(max-width:480px){
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .price{font-size:20px}
+ .card{padding:10px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div>
+  <b>AI <span style="color:#f5c451">GOLD MASTER</span></b>
+  <div class="title">PROFESSIONAL AI TRADING DASHBOARD</div>
+ </div>
+ <button id="installBtn" hidden>INSTALL</button>
+</header>
+
+<div class="container">
+<div class="grid">
+
+<div class="card">
+ <div class="title">XAUUSD GOLD</div>
+ <div class="price" id="gold">---</div>
+ <div class="value">Market: Waiting for API</div>
+</div>
+
+<div class="card">
+ <div class="title">DXY INDEX</div>
+ <div class="price" id="dxy">---</div>
+ <div class="value">Market: Waiting for API</div>
+</div>
+
+<div class="card full">
+ <h2>AI PREDICTION PANEL</h2>
+ <h3 id="signal">NO SIGNAL</h3>
+ <div class="value">Bullish Probability: --</div>
+ <div class="value">Bearish Probability: --</div>
+ <div class="value">Entry: --</div>
+ <div class="value">Stop Loss: --</div>
+ <div class="value">TP1: -- | TP2: -- | TP3: --</div>
+</div>
+
+<div class="card">
+ <h2>TECHNICAL ANALYSIS</h2>
+ <div class="value">EMA 20/50/200: --</div>
+ <div class="value">RSI: --</div>
+ <div class="value">MACD: --</div>
+ <div class="value">ADX: --</div>
+ <div class="value">ATR: --</div>
+</div>
+
+<div class="card">
+ <h2>MARKET STRUCTURE</h2>
+ <div class="value">BOS: --</div>
+ <div class="value">CHoCH: --</div>
+ <div class="value">Liquidity: --</div>
+ <div class="value">Order Block: --</div>
+ <div class="value">FVG: --</div>
+</div>
+
+<div class="card full">
+ <h2>EXPERT OPINION</h2>
+ <div class="value">International Expert Analysis: Waiting for feed</div>
+</div>
+
+<div class="card full">
+ <h2>NEWS ANALYSIS</h2>
+ <div class="value">Latest Gold News: No live feed</div>
+ <div class="value">USD Impact: --</div>
+ <div class="value">Market Sentiment: --</div>
+</div>
+
+<div class="card full">
+ <h2>7 INTERNATIONAL SOURCES</h2>
+ <ul>
+ <li>Investing.com</li>
+ <li>Traders Union</li>
+ <li>CoinCodex</li>
+ <li>LiteFinance</li>
+ <li>Reuters</li>
+ <li>FXStreet</li>
+ <li>TradingView</li>
+ </ul>
+</div>
+
+<div class="card full">
+ <h2>ECONOMIC CALENDAR</h2>
+ <div class="value">High Impact News: API Pending</div>
+ <div class="value">CPI / NFP / FOMC: --</div>
+ <div class="value">Time Zone: Bangladesh (BDT)</div>
+</div>
+
+</div>
+</div>
+
+<footer>
+AI GOLD MASTER PWA V1.0<br>
+Educational Trading Dashboard
+</footer>
+
+<script>
+if("serviceWorker" in navigator){
+ navigator.serviceWorker.register("./service-worker.js");
+}
+
+let installPrompt;
+const installBtn=document.getElementById("installBtn");
+
+window.addEventListener("beforeinstallprompt",e=>{
+ e.preventDefault();
+ installPrompt=e;
+ installBtn.hidden=false;
+});
+
+installBtn.addEventListener("click",async()=>{
+ if(!installPrompt)return;
+ await installPrompt.prompt();
+ installPrompt=null;
+ installBtn.hidden=true;
+});
+</script>
+
+</body>
+</html>
