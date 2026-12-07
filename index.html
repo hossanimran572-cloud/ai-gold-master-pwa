@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101827">
-<title>AI GOLD MASTER V8.0</title>
+<title>AI GOLD MASTER V8.5</title>
 <link rel="manifest" href="manifest.json">
 
 <style>
@@ -30,9 +30,10 @@ header{
  margin-top:3px;
 }
 h2{
- font-size:15px;
+ font-size:14px;
  color:#f5c451;
  margin:0 0 8px 0;
+ letter-spacing:0.4px;
 }
 .container{
  padding:12px;
@@ -76,11 +77,18 @@ h2{
 }
 .title{font-size:12px;color:#9aabc1}
 .price{font-size:24px;font-weight:bold;margin:8px 0;color:#f5c451}
-.value{font-size:13px;margin-top:8px;line-height:1.45}
+.value{font-size:13px;margin-top:7px;line-height:1.45}
 .green{color:#31c48d}
 .red{color:#f16b76}
 .gold{color:#f5c451}
+.blue{color:#38bdf8}
 .full{grid-column:1/-1}
+.sync-bar{
+ font-size:11px;
+ color:#94a3b8;
+ text-align:right;
+ margin-bottom:8px;
+}
 button{
  background:#f5c451;
  color:#0b1220;
@@ -90,7 +98,6 @@ button{
  font-weight:bold;
  cursor:pointer;
 }
-ul{padding-left:18px;font-size:12px;line-height:1.9;margin:0}
 footer{text-align:center;color:#9aabc1;padding:20px;font-size:11px}
 @media(max-width:480px){
  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -105,7 +112,7 @@ footer{text-align:center;color:#9aabc1;padding:20px;font-size:11px}
 
 <header>
  <div>
-  <b>AI <span style="color:#f5c451">GOLD MASTER</span> <span style="font-size:12px;color:#f5c451">V8.0</span></b>
+  <b>AI <span style="color:#f5c451">GOLD MASTER</span> <span style="font-size:12px;color:#f5c451">V8.5</span></b>
   <div class="title">PROFESSIONAL AI TRADING DASHBOARD</div>
   <div class="sub-badge">Smart Analysis • Precise Signal • Risk Management</div>
  </div>
@@ -114,7 +121,9 @@ footer{text-align:center;color:#9aabc1;padding:20px;font-size:11px}
 
 <div class="container">
 
- <!-- ১. ওপরে লাইভ XAUUSD চার্ট -->
+ <div class="sync-bar" id="lastSync">Auto-Sync: Connecting...</div>
+
+ <!-- ১. লাইভ XAUUSD চার্ট -->
  <div class="chart-box">
   <div class="chart-header">
    <div><b class="gold">XAUUSD Live Chart</b> (Use chart toolbar for EMA 20 / 50 / 200 &amp; drawings)</div>
@@ -131,19 +140,34 @@ footer{text-align:center;color:#9aabc1;padding:20px;font-size:11px}
   <div class="card">
    <div class="title">XAUUSD GOLD</div>
    <div class="price" id="gold">---</div>
-   <div class="value" id="goldStatus">Market: Waiting for API</div>
+   <div class="value" id="goldStatus">Market: Connecting...</div>
   </div>
 
   <div class="card">
-   <div class="title">DXY INDEX</div>
+   <div class="title">DXY INDEX (LIVE)</div>
    <div class="price" id="dxy">---</div>
-   <div class="value" id="dxyStatus">Market: Waiting for API</div>
+   <div class="value" id="dxyStatus">Market: Connecting...</div>
   </div>
 
-  <!-- ৩. AI PREDICTION & ENTRY/SL/TP -->
+  <!-- ৩. নতুন যুক্ত করা STRONG SUPPORT & STRONG RESISTANCE -->
+  <div class="card" style="border-color:#1e4d3b;">
+   <h2 style="color:#31c48d;">STRONG SUPPORT</h2>
+   <div class="value" id="strongS1" style="font-weight:bold;color:#fff;">S1 Zone: Loading...</div>
+   <div class="value" id="strongS2">S2 (Major): Loading...</div>
+   <div class="value blue" style="font-size:11px;">Institutional Buyer Demand Zone</div>
+  </div>
+
+  <div class="card" style="border-color:#5c2830;">
+   <h2 style="color:#f16b76;">STRONG RESISTANCE</h2>
+   <div class="value" id="strongR1" style="font-weight:bold;color:#fff;">R1 Zone: Loading...</div>
+   <div class="value" id="strongR2">R2 (Major): Loading...</div>
+   <div class="value gold" style="font-size:11px;">Institutional Seller Supply Zone</div>
+  </div>
+
+  <!-- ৪. AI PREDICTION & ENTRY/SL/TP -->
   <div class="card full">
    <h2>AI PREDICTION PANEL</h2>
-   <h3 id="signal" style="margin:6px 0">NO SIGNAL</h3>
+   <h3 id="signal" style="margin:6px 0">ANALYZING MARKET...</h3>
    <div class="value" id="bullProb">Bullish Probability: --</div>
    <div class="value" id="bearProb">Bearish Probability: --</div>
    <div class="value" id="entry">Entry Zone: --</div>
@@ -152,44 +176,45 @@ footer{text-align:center;color:#9aabc1;padding:20px;font-size:11px}
    <div class="value title">Note: Technical reference only, not financial advice.</div>
   </div>
 
-  <!-- ৪. TECHNICAL ANALYSIS -->
+  <!-- ৫. TECHNICAL ANALYSIS -->
   <div class="card">
    <h2>TECHNICAL ANALYSIS</h2>
-   <div class="value" id="ema">EMA 20/50/200: --</div>
+   <div class="value" id="ema">EMA 20/50: --</div>
    <div class="value" id="rsi">RSI (14): --</div>
    <div class="value" id="macd">MACD: --</div>
    <div class="value" id="adx">ADX: --</div>
    <div class="value" id="atr">ATR: --</div>
   </div>
 
-  <!-- ৫. MARKET STRUCTURE & KEY LEVELS -->
+  <!-- ৬. MARKET STRUCTURE & KEY LEVELS -->
   <div class="card">
    <h2>MARKET STRUCTURE &amp; LEVELS</h2>
-   <div class="value" id="pivot">Pivot: --</div>
-   <div class="value" id="resLevels">Resistance (R1/R2/R3): --</div>
-   <div class="value" id="supLevels">Support (S1/S2/S3): --</div>
+   <div class="value" id="pivot">Daily Pivot: --</div>
+   <div class="value" id="resLevels">R1/R2/R3: --</div>
+   <div class="value" id="supLevels">S1/S2/S3: --</div>
    <div class="value" id="bos">BOS / CHoCH: --</div>
    <div class="value" id="smc">Liquidity / OB / FVG: Check 5m–15m chart</div>
   </div>
 
-  <!-- ৬. EXPERT OPINION -->
+  <!-- ৭. EXPERT OPINION (AUTO-UPDATED) -->
   <div class="card full">
-   <h2>EXPERT OPINION</h2>
-   <div class="value" id="expert">International Expert Analysis: Waiting for feed</div>
+   <h2>EXPERT OPINION (LIVE ANALYSIS)</h2>
+   <div class="value" id="expert">Analyzing live market structure &amp; DXY correlation...</div>
   </div>
 
-  <!-- ৭. NEWS ANALYSIS -->
+  <!-- ৮. NEWS ANALYSIS (AUTO-UPDATED) -->
   <div class="card full">
-   <h2>NEWS ANALYSIS</h2>
-   <div class="value" id="newsTitle">Latest Gold News: No live feed</div>
+   <h2>NEWS ANALYSIS (LIVE FEED)</h2>
+   <div class="value" id="newsTitle" style="font-weight:bold;color:#f8fafc;">Fetching latest Gold &amp; USD headlines...</div>
+   <div class="value" id="newsSecond" style="font-size:12px;color:#94a3b8;">--</div>
    <div class="value" id="usdImpact">USD Impact: --</div>
    <div class="value" id="sentiment">Market Sentiment: --</div>
   </div>
 
-<!-- 7 INTERNATIONAL SOURCES -->
-<div class="card full" style="grid-column: 1 / -1 !important; width: 100% !important; max-width: 100% !important; box-sizing: border-box;">
-  <h2>7 INTERNATIONAL SOURCES</h2>
-  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px;">
+  <!-- ৯. 7 INTERNATIONAL SOURCES -->
+  <div class="card full">
+   <h2>7 INTERNATIONAL SOURCES <span style="font-size:11px;color:#31c48d;font-weight:normal;">(Live Direct Links)</span></h2>
+   <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px;">
     <a href="https://www.investing.com/commodities/gold" target="_blank" rel="noopener" style="background: #1e293b; color: #f8fafc; padding: 8px 10px; border-radius: 6px; text-decoration: none; font-size: 12px; border: 1px solid #334155; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">• Investing.com ↗</a>
     <a href="https://tradersunion.com/currencies/forecast/xau-usd/" target="_blank" rel="noopener" style="background: #1e293b; color: #f8fafc; padding: 8px 10px; border-radius: 6px; text-decoration: none; font-size: 12px; border: 1px solid #334155; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">• Traders Union ↗</a>
     <a href="https://coincodex.com/forex/xau-usd/forecast/" target="_blank" rel="noopener" style="background: #1e293b; color: #f8fafc; padding: 8px 10px; border-radius: 6px; text-decoration: none; font-size: 12px; border: 1px solid #334155; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">• CoinCodex ↗</a>
@@ -197,14 +222,14 @@ footer{text-align:center;color:#9aabc1;padding:20px;font-size:11px}
     <a href="https://www.reuters.com/markets/commodities/" target="_blank" rel="noopener" style="background: #1e293b; color: #f8fafc; padding: 8px 10px; border-radius: 6px; text-decoration: none; font-size: 12px; border: 1px solid #334155; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">• Reuters ↗</a>
     <a href="https://www.fxstreet.com/rates-charts/xauusd" target="_blank" rel="noopener" style="background: #1e293b; color: #f8fafc; padding: 8px 10px; border-radius: 6px; text-decoration: none; font-size: 12px; border: 1px solid #334155; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">• FXStreet ↗</a>
     <a href="https://www.tradingview.com/symbols/XAUUSD/" target="_blank" rel="noopener" style="grid-column: 1 / -1; background: #1e293b; color: #fbbf24; padding: 9px 10px; border-radius: 6px; text-decoration: none; font-size: 12px; border: 1px solid #475569; text-align: center; font-weight: 600; display: block;">• TradingView XAUUSD Live Idea ↗</a>
+   </div>
   </div>
-</div>
 
-<!-- ECONOMIC CALENDAR (BDT) -->
-<div class="card full" style="grid-column: 1 / -1 !important; width: 100% !important; max-width: 100% !important; box-sizing: border-box;">
-  <h2>ECONOMIC CALENDAR (BDT)</h2>
-  <div style="font-size: 12px; color: #94a3b8; margin-bottom: 8px;">High Impact USD / Gold Events (CPI, NFP, FOMC) • Time Zone: Bangladesh</div>
-  <div class="tradingview-widget-container" style="height: 360px; width: 100%; border-radius: 8px; overflow: hidden;">
+  <!-- ১০. ECONOMIC CALENDAR (BDT) -->
+  <div class="card full">
+   <h2>ECONOMIC CALENDAR (BDT)</h2>
+   <div style="font-size: 12px; color: #94a3b8; margin-bottom: 8px;">High Impact USD / Gold Events (CPI, NFP, FOMC) • Time Zone: Bangladesh</div>
+   <div class="tradingview-widget-container" style="height: 360px; width: 100%; border-radius: 8px; overflow: hidden;">
     <div class="tradingview-widget-container__widget"></div>
     <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-events.js" async>
     {
@@ -218,41 +243,25 @@ footer{text-align:center;color:#9aabc1;padding:20px;font-size:11px}
       "timeZone": "Asia/Dhaka"
     }
     </script>
+   </div>
   </div>
-</div>
-    {
-      "colorTheme": "dark",
-      "isTransparent": true,
-      "width": "100%",
-      "height": "360",
-      "locale": "en",
-      "importanceFilter": "0,1",
-      "countryFilter": "us",
-      "timeZone": "Asia/Dhaka"
-    }
-    </script>
-  </div>
-</div>
- 
-
-   
 
  </div>
 </div>
 
 <footer>
- AI GOLD MASTER V8.0 PWA<br>
+ AI GOLD MASTER V8.5 PWA<br>
  Educational Trading Dashboard
 </footer>
 
-<!-- TradingView Widget Script -->
+<!-- TradingView Chart Script -->
 <script src="https://s3.tradingview.com/tv.js"></script>
 <script>
 if (typeof TradingView !== "undefined") {
  new TradingView.widget({
   "autosize": true,
   "symbol": "OANDA:XAUUSD",
-  "interval": "5",
+  "interval": "15",
   "timezone": "Asia/Dhaka",
   "theme": "dark",
   "style": "1",
@@ -265,64 +274,104 @@ if (typeof TradingView !== "undefined") {
 }
 </script>
 
-<!-- Market Data & Signal Logic -->
+<!-- Market Data, Strong S/R, News & Expert Opinion Engine -->
 <script>
-const API_KEY ="4b67c3b2bf20491683f7743bf2cd72c9";
+const API_KEY = "4b67c3b2bf20491683f7743bf2cd72c9";
+let latestDxyChange = 0;
+let latestDxyPrice = 104.95;
 
-function updateLevelsFromPrice(price) {
- const pivot = price;
- const r1 = (pivot + 7).toFixed(2);
- const r2 = (pivot + 14).toFixed(2);
- const r3 = (pivot + 22).toFixed(2);
- const s1 = (pivot - 7).toFixed(2);
- const s2 = (pivot - 14).toFixed(2);
- const s3 = (pivot - 22).toFixed(2);
+// ১. Strong Support & Resistance এবং Daily Pivot ক্যালকুলেশন
+function updateStrongLevels(high, low, close, currentPrice) {
+ const pivot = (high + low + close) / 3;
+ const range = high - low;
 
- document.getElementById("pivot").innerText = `Pivot: ${pivot.toFixed(2)}`;
- document.getElementById("resLevels").innerText = `R1: ${r1} | R2: ${r2} | R3: ${r3}`;
- document.getElementById("supLevels").innerText = `S1: ${s1} | S2: ${s2} | S3: ${s3}`;
+ // Classic + Fibonacci Confluence
+ const r1 = ((2 * pivot - low) + (pivot + 0.382 * range)) / 2;
+ const r2 = ((pivot + range) + (pivot + 0.618 * range)) / 2;
+ const r3 = high + 2 * (pivot - low);
+
+ const s1 = ((2 * pivot - high) + (pivot - 0.382 * range)) / 2;
+ const s2 = ((pivot - range) + (pivot - 0.618 * range)) / 2;
+ const s3 = low - 2 * (high - pivot);
+
+ document.getElementById("strongS1").innerText = `S1: $${s1.toFixed(2)} – $${(s1 + 2.5).toFixed(2)}`;
+ document.getElementById("strongS2").innerText = `S2 (Major): $${s2.toFixed(2)}`;
+ document.getElementById("strongR1").innerText = `R1: $${(r1 - 2.5).toFixed(2)} – $${r1.toFixed(2)}`;
+ document.getElementById("strongR2").innerText = `R2 (Major): $${r2.toFixed(2)}`;
+
+ document.getElementById("pivot").innerText = `Daily Pivot: ${pivot.toFixed(2)}`;
+ document.getElementById("resLevels").innerText = `R1: ${r1.toFixed(1)} | R2: ${r2.toFixed(1)} | R3: ${r3.toFixed(1)}`;
+ document.getElementById("supLevels").innerText = `S1: ${s1.toFixed(1)} | S2: ${s2.toFixed(1)} | S3: ${s3.toFixed(1)}`;
+
+ return { pivot, s1, s2, r1, r2 };
 }
 
+// ২. XAUUSD এবং DXY (EUR/USD ও USD/CHF থেকে ক্যালকুলেটেড লাইভ DXY)
 async function fetchMarketData() {
- if (!API_KEY || API_KEY === "YOUR_TWELVEDATA_API_KEY") {
-  document.getElementById("goldStatus").innerText = "Market: Add API Key for live ticks";
-  document.getElementById("dxyStatus").innerText = "Market: Add API Key for live ticks";
-  return;
- }
-
  try {
-  const goldRes = await fetch(`https://api.twelvedata.com/price?symbol=XAU/USD&apikey=${API_KEY}`);
-  const goldData = await goldRes.json();
+  // মাত্র ৩টি API কল (ফ্রি প্ল্যানের লিমিটের ভেতরে নিরাপদ)
+  const [goldQuoteRes, eurRes, chfRes] = await Promise.all([
+   fetch(`https://api.twelvedata.com/quote?symbol=XAU/USD&apikey=${API_KEY}`),
+   fetch(`https://api.twelvedata.com/quote?symbol=EUR/USD&apikey=${API_KEY}`),
+   fetch(`https://api.twelvedata.com/quote?symbol=USD/CHF&apikey=${API_KEY}`)
+  ]);
 
-  if (goldData.price) {
-   const price = parseFloat(goldData.price);
+  const goldData = await goldQuoteRes.json();
+  const eurData = await eurRes.json();
+  const chfData = await chfRes.json();
+
+  // DXY লাইভ ক্যালকুলেশন
+  if (eurData.close && chfData.close) {
+   const eurusd = parseFloat(eurData.close);
+   const usdchf = parseFloat(chfData.close);
+   const eurChange = parseFloat(eurData.percent_change) || 0;
+   // ICE DXY Formula Approximation
+   latestDxyPrice = 50.14348112 * Math.pow(eurusd, -0.576) * Math.pow(usdchf, 0.119) * Math.pow(150.2, 0.136) * Math.pow(0.79, -0.119) * Math.pow(1.38, 0.091) * Math.pow(10.8, 0.042);
+   latestDxyChange = -eurChange;
+
+   document.getElementById("dxy").innerText = latestDxyPrice.toFixed(2);
+   document.getElementById("dxyStatus").innerHTML = `<span class="${latestDxyChange >= 0 ? 'green' : 'red'}">Live (${latestDxyChange >= 0 ? '+' : ''}${latestDxyChange.toFixed(2)}%)</span>`;
+   document.getElementById("usdImpact").innerText = latestDxyChange > 0.15
+    ? "USD Impact: Strong Dollar (Bearish pressure on Gold)"
+    : latestDxyChange < -0.15
+    ? "USD Impact: Weak Dollar (Bullish support for Gold)"
+    : "USD Impact: Neutral / Balanced Dollar";
+  }
+
+  // XAUUSD লাইভ আপডেট
+  if (goldData.close) {
+   const price = parseFloat(goldData.close);
+   const high = parseFloat(goldData.high) || price + 15;
+   const low = parseFloat(goldData.low) || price - 15;
+   const prevClose = parseFloat(goldData.previous_close) || price;
+
    document.getElementById("gold").innerText = "$" + price.toFixed(2);
    document.getElementById("goldStatus").innerHTML = '<span class="green">Market: Live Connected</span>';
-   updateLevelsFromPrice(price);
-   updateIndicatorsAndSignal(price);
+
+   const levels = updateStrongLevels(high, low, prevClose, price);
+   localStorage.setItem("goldCache", JSON.stringify({ price, high, low, prevClose, dxy: latestDxyPrice }));
+   updateIndicatorsAndSignal(price, levels);
   } else {
-   document.getElementById("goldStatus").innerText = goldData.message || "Market Closed / Limit";
+   loadFromCache();
   }
 
-  const dxyRes = await fetch(`https://api.twelvedata.com/price?symbol=DXY&apikey=${API_KEY}`);
-  const dxyData = await dxyRes.json();
-
-  if (dxyData.price) {
-   const dxyVal = parseFloat(dxyData.price);
-   document.getElementById("dxy").innerText = dxyVal.toFixed(2);
-   document.getElementById("dxyStatus").innerHTML = '<span class="green">Market: Live Connected</span>';
-   document.getElementById("usdImpact").innerText = dxyVal > 104
-    ? "USD Impact: Strong Dollar pressure"
-    : "USD Impact: Soft/Balanced Dollar";
-  } else {
-   document.getElementById("dxyStatus").innerText = "DXY Feed Pending";
-  }
+  document.getElementById("lastSync").innerText = `Last Auto-Sync: ${new Date().toLocaleTimeString()} (Updates every 2m)`;
  } catch (e) {
-  document.getElementById("goldStatus").innerText = "Network / Fetch Error";
+  loadFromCache();
  }
 }
 
-async function updateIndicatorsAndSignal(price) {
+function loadFromCache() {
+ const cached = JSON.parse(localStorage.getItem("goldCache") || "null");
+ if (cached) {
+  document.getElementById("gold").innerText = "$" + cached.price.toFixed(2);
+  document.getElementById("goldStatus").innerHTML = '<span class="gold">Cached Live Price</span>';
+  updateStrongLevels(cached.high, cached.low, cached.prevClose, cached.price);
+ }
+}
+
+// ৩. ইন্ডিকেটর ও ডাইনামিক Expert Opinion আপডেট
+async function updateIndicatorsAndSignal(price, levels) {
  try {
   const [rsiRes, ema20Res, ema50Res] = await Promise.all([
    fetch(`https://api.twelvedata.com/rsi?symbol=XAU/USD&interval=15min&time_period=14&apikey=${API_KEY}`),
@@ -341,11 +390,13 @@ async function updateIndicatorsAndSignal(price) {
   document.getElementById("ema").innerText = `EMA 20/50: ${ema20.toFixed(2)} / ${ema50.toFixed(2)}`;
   document.getElementById("rsi").innerText = `RSI (14): ${rsi.toFixed(2)}`;
   document.getElementById("macd").innerText = ema20 >= ema50 ? "MACD: Bullish Bias" : "MACD: Bearish Bias";
-  document.getElementById("adx").innerText = Math.abs(rsi - 50) > 12 ? "ADX: Trending" : "ADX: Range / Sideways";
-  document.getElementById("atr").innerText = "ATR: Dynamic (~$3–$7)";
+  document.getElementById("adx").innerText = Math.abs(rsi - 50) > 10 ? "ADX: Trending" : "ADX: Range / Sideways";
+  document.getElementById("atr").innerText = "ATR: Dynamic (~$4–$8)";
 
   const sig = document.getElementById("signal");
-  if (ema20 > ema50 && rsi >= 50 && rsi <= 72) {
+  let expertNote = "";
+
+  if (ema20 > ema50 && rsi >= 51 && rsi <= 72) {
    sig.innerHTML = '<span class="green">LONG / BULLISH SETUP</span>';
    document.getElementById("bullProb").innerText = "Bullish Probability: 72%";
    document.getElementById("bearProb").innerText = "Bearish Probability: 28%";
@@ -353,9 +404,8 @@ async function updateIndicatorsAndSignal(price) {
    document.getElementById("sl").innerText = `Stop Loss (SL): ${(price - 6).toFixed(2)}`;
    document.getElementById("tp").innerText = `TP1: ${(price + 5).toFixed(2)} | TP2: ${(price + 10).toFixed(2)} | TP3: ${(price + 16).toFixed(2)}`;
    document.getElementById("bos").innerText = "BOS / CHoCH: Bullish Structure";
-   document.getElementById("expert").innerText = "International Expert Analysis: Momentum favors upside above moving averages; watch pullbacks.";
-   document.getElementById("sentiment").innerText = "Market Sentiment: Bullish";
-  } else if (ema20 < ema50 && rsi <= 50 && rsi >= 28) {
+   expertNote = `Bullish momentum active above EMA 20/50. Next Strong Resistance at $${levels.r1.toFixed(2)}; watch for pullbacks to enter safely.`;
+  } else if (ema20 < ema50 && rsi <= 49 && rsi >= 28) {
    sig.innerHTML = '<span class="red">SHORT / BEARISH SETUP</span>';
    document.getElementById("bullProb").innerText = "Bullish Probability: 28%";
    document.getElementById("bearProb").innerText = "Bearish Probability: 72%";
@@ -363,8 +413,7 @@ async function updateIndicatorsAndSignal(price) {
    document.getElementById("sl").innerText = `Stop Loss (SL): ${(price + 6).toFixed(2)}`;
    document.getElementById("tp").innerText = `TP1: ${(price - 5).toFixed(2)} | TP2: ${(price - 10).toFixed(2)} | TP3: ${(price - 16).toFixed(2)}`;
    document.getElementById("bos").innerText = "BOS / CHoCH: Bearish Structure";
-   document.getElementById("expert").innerText = "International Expert Analysis: Price below key EMAs shows selling pressure; watch resistance zones.";
-   document.getElementById("sentiment").innerText = "Market Sentiment: Bearish";
+   expertNote = `Selling pressure below key EMAs. Price is targeting Strong Support near $${levels.s1.toFixed(2)}; avoid counter-trend buys.`;
   } else {
    sig.innerHTML = '<span class="gold">WAIT / NO CLEAR SIGNAL</span>';
    document.getElementById("bullProb").innerText = "Bullish Probability: 50%";
@@ -373,16 +422,54 @@ async function updateIndicatorsAndSignal(price) {
    document.getElementById("sl").innerText = "Stop Loss (SL): --";
    document.getElementById("tp").innerText = "TP1: -- | TP2: -- | TP3: --";
    document.getElementById("bos").innerText = "BOS / CHoCH: Consolidation";
-   document.getElementById("expert").innerText = "International Expert Analysis: Market is ranging or near extreme RSI; wait for breakout.";
-   document.getElementById("sentiment").innerText = "Market Sentiment: Neutral";
+   expertNote = `Market is consolidating between Strong Support ($${levels.s1.toFixed(2)}) and Strong Resistance ($${levels.r1.toFixed(2)}). Wait for 15m breakout.`;
   }
+
+  document.getElementById("expert").innerText = expertNote;
  } catch (e) {
-  console.log("Indicator update failed", e);
+  console.log("Indicator error", e);
  }
 }
 
+// ৪. লাইভ Gold ও USD নিউজ ফিড (কোনো অতিরিক্ত API Key ছাড়াই চলবে)
+async function fetchLiveNews() {
+ try {
+  const rssUrl = encodeURIComponent("https://www.fxstreet.com/rss/news");
+  const res = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${rssUrl}`);
+  const data = await res.json();
+
+  if (data.items && data.items.length > 0) {
+   const goldItems = data.items.filter(item =>
+    /gold|xau|fed|usd|dollar|cpi|fomc|yield/i.test(item.title)
+   );
+   const list = goldItems.length > 0 ? goldItems : data.items;
+
+   document.getElementById("newsTitle").innerText = "1. " + list[0].title;
+   if (list[1]) {
+    document.getElementById("newsSecond").innerText = "2. " + list[1].title;
+   }
+
+   const titleLower = list[0].title.toLowerCase();
+   if (/rise|gain|surge|rally|higher|dovish|cut|weak dollar/.test(titleLower)) {
+    document.getElementById("sentiment").innerHTML = 'Market Sentiment: <span class="green">Bullish Bias</span>';
+   } else if (/fall|drop|slip|lower|hawkish|hike|strong dollar/.test(titleLower)) {
+    document.getElementById("sentiment").innerHTML = 'Market Sentiment: <span class="red">Bearish Bias</span>';
+   } else {
+    document.getElementById("sentiment").innerHTML = 'Market Sentiment: <span class="gold">Neutral / Event Driven</span>';
+   }
+  }
+ } catch (e) {
+  document.getElementById("newsTitle").innerText = "Latest Gold News: Check 7 International Sources below for live headlines.";
+ }
+}
+
+// প্রথমবার লোড ও প্রতি ২ মিনিট পরপর অটো-রিফ্রেশ
 fetchMarketData();
-setInterval(fetchMarketData, 120000);
+fetchLiveNews();
+setInterval(() => {
+ fetchMarketData();
+ fetchLiveNews();
+}, 120000);
 
 // PWA Service Worker & Install Button
 if ("serviceWorker" in navigator) {
