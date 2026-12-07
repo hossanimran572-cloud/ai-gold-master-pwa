@@ -211,18 +211,26 @@ footer{text-align:center;color:#9aabc1;padding:20px;font-size:11px}
    <div class="value" id="sentiment">Market Sentiment: --</div>
   </div>
 
-  <!-- ৯. 7 INTERNATIONAL SOURCES -->
-  <div class="card full">
-   <h2>7 INTERNATIONAL SOURCES <span style="font-size:11px;color:#31c48d;font-weight:normal;">(Live Direct Links)</span></h2>
+   <!-- ৯. 7 INTERNATIONAL SOURCES -->
+  <div class="card full" id="sourcesSection">
+   <h2>7 INTERNATIONAL SOURCES <span style="font-size:11px;color:#31c48d;font-weight:normal;">(Live Quick Access)</span></h2>
    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px;">
     <a href="https://www.investing.com/commodities/gold" target="_blank" rel="noopener" style="background: #1e293b; color: #f8fafc; padding: 8px 10px; border-radius: 6px; text-decoration: none; font-size: 12px; border: 1px solid #334155; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">• Investing.com ↗</a>
-    <a href="https://tradersunion.com/currencies/forecast/xau-usd/" target="_blank" rel="noopener" style="background: #1e293b; color: #f8fafc; padding: 8px 10px; border-radius: 6px; text-decoration: none; font-size: 12px; border: 1px solid #334155; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">• Traders Union ↗</a>
     <a href="https://coincodex.com/forex/xau-usd/forecast/" target="_blank" rel="noopener" style="background: #1e293b; color: #f8fafc; padding: 8px 10px; border-radius: 6px; text-decoration: none; font-size: 12px; border: 1px solid #334155; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">• CoinCodex ↗</a>
+    <a href="https://tradersunion.com/currencies/forecast/xau-usd/" target="_blank" rel="noopener" style="background: #1e293b; color: #f8fafc; padding: 8px 10px; border-radius: 6px; text-decoration: none; font-size: 12px; border: 1px solid #334155; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">• Traders Union ↗</a>
     <a href="https://www.litefinance.org/blog/analysts-opinions/gold-price-prediction-forecast/" target="_blank" rel="noopener" style="background: #1e293b; color: #f8fafc; padding: 8px 10px; border-radius: 6px; text-decoration: none; font-size: 12px; border: 1px solid #334155; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">• LiteFinance ↗</a>
     <a href="https://www.reuters.com/markets/commodities/" target="_blank" rel="noopener" style="background: #1e293b; color: #f8fafc; padding: 8px 10px; border-radius: 6px; text-decoration: none; font-size: 12px; border: 1px solid #334155; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">• Reuters ↗</a>
     <a href="https://www.fxstreet.com/rates-charts/xauusd" target="_blank" rel="noopener" style="background: #1e293b; color: #f8fafc; padding: 8px 10px; border-radius: 6px; text-decoration: none; font-size: 12px; border: 1px solid #334155; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">• FXStreet ↗</a>
-    <a href="https://www.tradingview.com/symbols/XAUUSD/" target="_blank" rel="noopener" style="grid-column: 1 / -1; background: #1e293b; color: #fbbf24; padding: 9px 10px; border-radius: 6px; text-decoration: none; font-size: 12px; border: 1px solid #475569; text-align: center; font-weight: 600; display: block;">• TradingView XAUUSD Live Idea ↗</a>
+    <a href="#todayForecastBox" style="grid-column: 1 / -1; background: #1e293b; color: #fbbf24; padding: 9px 10px; border-radius: 6px; text-decoration: none; font-size: 12px; border: 1px solid #475569; text-align: center; font-weight: 600; display: block;">• Today Forecast Dashboard ↓</a>
    </div>
+  </div>
+
+  <!-- ১০. TODAY FORECAST DASHBOARD -->
+  <div class="card full" id="todayForecastBox">
+   <h2>TODAY FORECAST DASHBOARD</h2>
+   <div class="value" id="todayForecastBias" style="font-weight:bold;color:#fff;">Intraday Bias: Analyzing...</div>
+   <div class="value" id="todayForecastRange">Key Intraday Range: Loading Support &amp; Resistance...</div>
+   <div class="value" id="todayForecastNote" style="color:#94a3b8;">Focus: Fed policy outlook, USD movement &amp; 15m structure confirmation.</div>
   </div>
 
   <!-- ১০. ECONOMIC CALENDAR (BDT) -->
@@ -425,7 +433,10 @@ async function updateIndicatorsAndSignal(price, levels) {
    expertNote = `Market is consolidating between Strong Support ($${levels.s1.toFixed(2)}) and Strong Resistance ($${levels.r1.toFixed(2)}). Wait for 15m breakout.`;
   }
 
-  document.getElementById("expert").innerText = expertNote;
+  document.getElementById("expert").innerText = expertNote;  document.getElementById("todayForecastBias").innerText = `Intraday Bias: ${sig.innerText}`;
+  document.getElementById("todayForecastRange").innerText = `Key Levels: Support $${levels.s1.toFixed(2)} | Resistance $${levels.r1.toFixed(2)}`;
+  document.getElementById("todayForecastNote").innerText = `Live Spot: $${price.toFixed(2)} • Confirm 15m structure before entry.`;
+ 
  } catch (e) {
   console.log("Indicator error", e);
  }
