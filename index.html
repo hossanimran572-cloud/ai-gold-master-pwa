@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101827">
-<title>AI GOLD MASTER</title>
+<title>AI MULTI-ASSET MASTER</title>
 <link rel="manifest" href="manifest.json">
 
 <style>
@@ -17,14 +17,40 @@ body{
 }
 header{
  background:#121d2e;
- padding:16px;
+ padding:14px 16px;
  border-bottom:1px solid #34445a;
  display:flex;
  justify-content:space-between;
  align-items:center;
 }
-h2{font-size:15px;color:#f5c451;margin:0 0 8px 0}
-h3{margin:6px 0}
+.tabs{
+ display:flex;
+ gap:6px;
+ overflow-x:auto;
+ padding:10px 12px 0 12px;
+ max-width:1000px;
+ margin:auto;
+ scrollbar-width:none;
+}
+.tabs::-webkit-scrollbar{display:none}
+.tab-btn{
+ background:#172438;
+ color:#9aabc1;
+ border:1px solid #34445a;
+ padding:8px 14px;
+ border-radius:8px;
+ font-size:12px;
+ font-weight:bold;
+ cursor:pointer;
+ white-space:nowrap;
+}
+.tab-btn.active{
+ background:#f5c451;
+ color:#0b1220;
+ border-color:#f5c451;
+}
+h2{font-size:14px;color:#f5c451;margin:0 0 8px 0;text-transform:uppercase}
+h3{margin:6px 0;font-size:18px}
 .container{padding:12px;max-width:1000px;margin:auto}
 .grid{
  display:grid;
@@ -39,8 +65,8 @@ h3{margin:6px 0}
  min-width:0;
  overflow-wrap:anywhere;
 }
-.title{font-size:12px;color:#9aabc1}
-.price{font-size:24px;font-weight:bold;margin:8px 0;color:#f5c451}
+.title{font-size:11px;color:#9aabc1;text-transform:uppercase}
+.price{font-size:23px;font-weight:bold;margin:6px 0;color:#f5c451}
 .value{font-size:13px;margin-top:6px;line-height:1.45}
 .chart-box{
  margin-top:8px;
@@ -51,7 +77,7 @@ h3{margin:6px 0}
 }
 .chart-box svg{
  width:100%;
- height:50px;
+ height:48px;
  display:block;
 }
 .green{color:#31c48d;font-weight:bold}
@@ -68,23 +94,25 @@ h3{margin:6px 0}
  border-radius:6px;
  margin-top:4px;
 }
-button{
+button#installBtn{
  background:#f5c451;
+ color:#0b1220;
  border:0;
- padding:10px;
+ padding:8px 12px;
  border-radius:8px;
  font-weight:bold;
  cursor:pointer;
 }
 ul{padding-left:18px;font-size:12px;line-height:1.8;margin:6px 0}
 footer{text-align:center;color:#9aabc1;padding:20px;font-size:11px}
-table{width:100%;border-collapse:collapse;font-size:12px;margin-top:6px}
-td,th{padding:6px;border-bottom:1px solid #28384f;text-align:left}
-th{color:#9aabc1}
+table{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px}
+td,th{padding:6px 4px;border-bottom:1px solid #28384f;text-align:left}
+th{color:#9aabc1;font-size:11px}
 @media(max-width:480px){
  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- .price{font-size:19px}
+ .price{font-size:18px}
  .card{padding:10px}
+ td,th{font-size:11px}
 }
 </style>
 </head>
@@ -93,30 +121,37 @@ th{color:#9aabc1}
 
 <header>
  <div>
-  <b>AI <span style="color:#f5c451">GOLD MASTER</span></b>
+  <b>AI <span style="color:#f5c451">MULTI-ASSET MASTER</span></b>
   <div class="title">LIVE DASHBOARD • 17 DEC 2026 (BDT)</div>
  </div>
  <button id="installBtn" hidden>INSTALL</button>
 </header>
 
+<div class="tabs">
+ <button class="tab-btn active" onclick="loadAsset('EURUSD', this)">EUR/USD</button>
+ <button class="tab-btn" onclick="loadAsset('USOIL', this)">USOIL</button>
+ <button class="tab-btn" onclick="loadAsset('BTC', this)">BTC/USD</button>
+ <button class="tab-btn" onclick="loadAsset('ETH', this)">ETH/USD</button>
+</div>
+
 <div class="container">
 <div class="grid">
 
-<!-- LIVE PRICE CARDS -->
+<!-- PRICE CARDS -->
 <div class="card">
- <div class="title">XAUUSD GOLD (SPOT)</div>
- <div class="price" id="gold">$3,678.42</div>
+ <div class="title" id="assetTitle">EUR/USD (FOREX)</div>
+ <div class="price" id="assetPrice">--</div>
  <div class="chart-box">
   <svg viewBox="0 0 200 60" preserveAspectRatio="none">
-   <polyline fill="none" stroke="#f5c451" stroke-width="2.5" points="0,48 35,40 70,44 105,28 140,32 175,16 200,20"></polyline>
+   <polyline id="assetLine" fill="none" stroke="#f5c451" stroke-width="2.5" points="0,40 40,32 80,38 120,22 160,28 200,18"></polyline>
   </svg>
  </div>
- <div class="value">Range: $3,652.98 – $3,686.88</div>
+ <div class="value" id="assetRange">Range: --</div>
 </div>
 
 <div class="card">
  <div class="title">DXY INDEX</div>
- <div class="price green" id="dxy">106.109</div>
+ <div class="price green">106.109</div>
  <div class="chart-box">
   <svg viewBox="0 0 200 60" preserveAspectRatio="none">
    <polyline fill="none" stroke="#f16b76" stroke-width="2.5" points="0,18 35,24 70,20 105,34 140,30 175,44 200,40"></polyline>
@@ -128,10 +163,10 @@ th{color:#9aabc1}
 <!-- AI PREDICTION & TRADE SETUP -->
 <div class="card full">
  <h2>AI PREDICTION & TRADE SETUP</h2>
- <h3 id="signal" class="gold-txt">RANGE / SELL-ON-BOUNCE</h3>
- <div class="badge">Fed Hike Bets (Jan) vs Soft US PMI (51.3)</div>
- <div class="value"><b>Bullish Probability:</b> <span class="green">45%</span> | <b>Bearish Probability:</b> <span class="red">55%</span></div>
- <div class="value"><b>Pivot Point:</b> <span class="gold-txt">$3,661.03</span></div>
+ <h3 id="signal" class="gold-txt">--</h3>
+ <div class="badge" id="badgeText">--</div>
+ <div class="value" id="probText">--</div>
+ <div class="value"><b>Pivot Point:</b> <span class="gold-txt" id="pivotVal">--</span></div>
  <table>
   <tr>
    <th>Setup</th>
@@ -141,15 +176,15 @@ th{color:#9aabc1}
   </tr>
   <tr>
    <td class="green">BUY</td>
-   <td>$3,625 – $3,640</td>
-   <td>$3,615</td>
-   <td>$3,690 / $3,740 / $3,800</td>
+   <td id="buyEntry">--</td>
+   <td id="buySL">--</td>
+   <td id="buyTP">--</td>
   </tr>
   <tr>
    <td class="red">SELL</td>
-   <td>$3,690 – $3,700</td>
-   <td>$3,712</td>
-   <td>$3,640 / $3,582 / $3,528</td>
+   <td id="sellEntry">--</td>
+   <td id="sellSL">--</td>
+   <td id="sellTP">--</td>
   </tr>
  </table>
 </div>
@@ -157,64 +192,54 @@ th{color:#9aabc1}
 <!-- SUPPORT / RESISTANCE -->
 <div class="card">
  <h2>RESISTANCE</h2>
- <div class="value">R3: <span class="red">$3,805.71</span></div>
- <div class="value">R2: <span class="red">$3,758.28</span></div>
- <div class="value">R1: <span class="red">$3,708.46</span></div>
- <div class="value">PD High: $3,710.85</div>
+ <div class="value">R3: <span class="red" id="r3">--</span></div>
+ <div class="value">R2: <span class="red" id="r2">--</span></div>
+ <div class="value">R1: <span class="red" id="r1">--</span></div>
+ <div class="value" id="pdHigh">--</div>
 </div>
 
 <div class="card">
  <h2>SUPPORT</h2>
- <div class="value">Pivot: <span class="gold-txt">$3,661.03</span></div>
- <div class="value">S1: <span class="green">$3,611.21</span></div>
- <div class="value">S2: <span class="green">$3,563.78</span></div>
- <div class="value">S3: <span class="green">$3,513.96</span></div>
+ <div class="value">Pivot: <span class="gold-txt" id="sPivot">--</span></div>
+ <div class="value">S1: <span class="green" id="s1">--</span></div>
+ <div class="value">S2: <span class="green" id="s2">--</span></div>
+ <div class="value">S3: <span class="green" id="s3">--</span></div>
 </div>
 
 <!-- TECHNICAL & STRUCTURE -->
 <div class="card">
  <h2>TECHNICAL VIEW</h2>
- <div class="value">15M / 1H: <span class="gold-txt">Neutral</span></div>
- <div class="value">4H Trend: <span class="red">Bearish (Sell)</span></div>
- <div class="value">Daily: <span class="gold-txt">Consolidating</span></div>
- <div class="value">Key Hold: $3,625–$3,640</div>
+ <div class="value">15M / 1H: <span class="gold-txt" id="tf1">--</span></div>
+ <div class="value">4H Trend: <span id="tf4">--</span></div>
+ <div class="value">Daily: <span class="gold-txt" id="tfD">--</span></div>
+ <div class="value" id="keyHold">--</div>
 </div>
 
 <div class="card">
  <h2>MARKET STRUCTURE</h2>
- <div class="value">Zone: $3,625 – $3,700</div>
- <div class="value">Bull Break: Above $3,700</div>
- <div class="value">Bear Break: Below $3,625</div>
- <div class="value">Upside Target: $3,850</div>
+ <div class="value" id="msZone">--</div>
+ <div class="value" id="msBull">--</div>
+ <div class="value" id="msBear">--</div>
+ <div class="value" id="msTarget">--</div>
 </div>
 
 <!-- EXPERT OPINION -->
 <div class="card full">
  <h2>EXPERT OPINION & FORECAST</h2>
- <div class="value"><b>Short-Term:</b> গোল্ড বর্তমানে $3,625–$3,700 জোনের ভেতরে কনসলিডেট করছে। জানুয়ারিতে ফেডের রেট হাইকের সম্ভাবনা (৮০%) ডলারকে শক্তিশালী রাখায় $3,690–$3,700 জোনে সেলারদের চাপ রয়েছে।</div>
- <div class="value"><b>Breakout Outlook:</b> $3,700-এর উপরে ক্লোজ দিলে $3,758 ও $3,850 পর্যন্ত যেতে পারে। নিচে $3,600 ভাঙলে $3,450 পর্যন্ত পতনের ঝুঁকি আছে।</div>
+ <div class="value" id="expertShort">--</div>
+ <div class="value" id="expertBreak">--</div>
 </div>
 
 <!-- NEWS ANALYSIS -->
 <div class="card full">
  <h2>NEWS ANALYSIS</h2>
- <div class="value">• <b>US Retail Sales (0.7%):</b> প্রত্যাশার (0.4%) চেয়ে ভালো আসায় DXY 106-এর উপরে উঠে গোল্ডে চাপ তৈরি করেছে।</div>
- <div class="value">• <b>US Flash PMI (51.3):</b> আগের 53.7 থেকে কমে যাওয়ায় গোল্ডে নিচ থেকে ($3,646) বায়ারদের সাপোর্ট এসেছে।</div>
- <div class="value">• <b>Oil & Geopolitics:</b> হরমুজ প্রণালীতে উত্তেজনায় তেলের দাম ৩%+ বেড়েছে, যা মূল্যস্ফীতির আশঙ্কা বাড়িয়েছে।</div>
+ <div id="newsList"></div>
 </div>
 
 <!-- 7 INTERNATIONAL SOURCES -->
 <div class="card full">
  <h2>7 INTERNATIONAL SOURCES</h2>
- <ul>
-  <li><b>FXStreet:</b> XAU/USD এখনো "sell-on-bounce"; $3,700 ভাঙলে $3,850।</li>
-  <li><b>FXEmpire:</b> DXY 106.38 ধরে রেখেছে; গোল্ড Pivot $3,659.43, R1 $3,705.22।</li>
-  <li><b>Investing.com:</b> DXY 21 মাসের সর্বোচ্চ (106.65) ছুঁয়ে সামান্য নিচে ট্রেড করছে।</li>
-  <li><b>Reuters:</b> ECB ডিপোজিট রেট ২৫ বেসিস পয়েন্ট বাড়িয়ে 2.75% করেছে।</li>
-  <li><b>TradingView / FXNX:</b> আজকের Pivot $3,661.03, R1 $3,708.46, S1 $3,611.21।</li>
-  <li><b>Mitrade:</b> $3,625–$3,640 সাপোর্ট হোল্ড করলে $3,690–$3,700 রিটেস্ট করবে।</li>
-  <li><b>GOFX AI:</b> ইন্ট্রাডে ট্রেন্ড Neutral-to-Sell; ৪-ঘণ্টার চার্টে ডাউনট্রেন্ড।</li>
- </ul>
+ <ul id="sourcesList"></ul>
 </div>
 
 <!-- ECONOMIC CALENDAR -->
@@ -222,36 +247,211 @@ th{color:#9aabc1}
  <h2>ECONOMIC CALENDAR (BDT)</h2>
  <div class="value">• <b>Thu 17 Dec:</b> ECB & BoE Rate Decisions (High Impact)</div>
  <div class="value">• <b>Thu 17 Dec (7:30 PM BDT):</b> USD Philly Fed Manufacturing Index</div>
- <div class="value">• <b>Fri 18 Dec (9:00 PM BDT):</b> USD UoM Consumer Sentiment & Inflation Expectations</div>
+ <div class="value">• <b>Fri 18 Dec (9:00 PM BDT):</b> USD UoM Consumer Sentiment & Inflation</div>
 </div>
 
 </div>
 </div>
 
 <footer>
-AI GOLD MASTER PWA V1.1 • Updated 17 Dec 2026<br>
+AI MULTI-ASSET MASTER PWA V2.0 • Template Data (Update with Live API)<br>
 Educational Trading Dashboard • Trade with Proper Risk Management
 </footer>
 
 <script>
+const assets = {
+ EURUSD: {
+  title: "EUR/USD (FOREX)",
+  price: "1.0520",
+  range: "Range: 1.0480 – 1.0565",
+  line: "0,25 40,35 80,28 120,42 160,36 200,45",
+  lineColor: "#f16b76",
+  signal: "RANGE / SELL-ON-RALLY",
+  badge: "ECB Rate Policy vs Strong USD (DXY 106+)",
+  prob: '<b>Bullish Probability:</b> <span class="green">40%</span> | <b>Bearish Probability:</b> <span class="red">60%</span>',
+  pivot: "1.0525",
+  buyEntry: "1.0470 – 1.0490", buySL: "1.0445", buyTP: "1.0530 / 1.0570 / 1.0610",
+  sellEntry: "1.0555 – 1.0575", sellSL: "1.0600", sellTP: "1.0510 / 1.0475 / 1.0435",
+  r3: "1.0640", r2: "1.0605", r1: "1.0565", pdHigh: "PD High: 1.0570",
+  s1: "1.0485", s2: "1.0445", s3: "1.0405",
+  tf1: "Neutral", tf4: '<span class="red">Bearish (Sell)</span>', tfD: "Downtrend", keyHold: "Key Hold: 1.0480",
+  msZone: "Zone: 1.0470 – 1.0570", msBull: "Bull Break: Above 1.0580", msBear: "Bear Break: Below 1.0470", msTarget: "Downside Target: 1.0400",
+  expertShort: "<b>Short-Term:</b> আপডেট করার পর এখানে লাইভ শর্ট-টার্ম ফোরকাস্ট যুক্ত হবে।",
+  expertBreak: "<b>Breakout Outlook:</b> 1.0580-এর উপরে ক্লোজ দিলে বুলিশ মোমেন্টাম ফিরতে পারে।",
+  news: [
+   "• <b>ECB & Fed Policy:</b> সুদের হারের পার্থক্যের কারণে ইউরোতে চাপ বজায় থাকতে পারে।",
+   "• <b>USD Impact:</b> US Retail Sales ও PMI ডেটা EUR/USD মুভমেন্ট নির্ধারণ করবে।"
+  ],
+  sources: [
+   "<b>FXStreet:</b> পেয়ারটি রেজিস্ট্যান্সের নিচে সেল-অন-র্যালি মুডে আছে।",
+   "<b>Investing.com:</b> DXY-এর শক্ত অবস্থান ইউরোকে চাপে রাখছে।",
+   "<b>Reuters:</b> ECB-র পরবর্তী রেট সিদ্ধান্তের দিকে নজর।",
+   "<b>TradingView:</b> 4H চার্টে EMA 20/50 এর নিচে প্রাইস।",
+   "<b>FXEmpire:</b> সাপোর্ট 1.0480 ভাঙলে 1.0400 টার্গেট।",
+   "<b>DailyFX / LiteFinance:</b> ইন্ট্রাডে রেঞ্জ ট্রেডিং উপযোগী।",
+   "<b>Traders Union:</b> শর্ট-টার্ম ট্রেন্ড বেয়ারিশ।"
+  ]
+ },
+ USOIL: {
+  title: "USOIL (WTI CRUDE)",
+  price: "$70.45",
+  range: "Range: $69.20 – $71.10",
+  line: "0,45 40,38 80,40 120,25 160,22 200,15",
+  lineColor: "#31c48d",
+  signal: "BULLISH / BUY-ON-DIP",
+  badge: "Geopolitical Risk vs Demand Outlook",
+  prob: '<b>Bullish Probability:</b> <span class="green">58%</span> | <b>Bearish Probability:</b> <span class="red">42%</span>',
+  pivot: "$70.10",
+  buyEntry: "$69.20 – $69.60", buySL: "$68.60", buyTP: "$70.80 / $71.60 / $72.50",
+  sellEntry: "$71.20 – $71.60", sellSL: "$72.10", sellTP: "$70.10 / $69.40 / $68.50",
+  r3: "$73.10", r2: "$72.20", r1: "$71.20", pdHigh: "PD High: $71.15",
+  s1: "$69.30", s2: "$68.40", s3: "$67.50",
+  tf1: "Bullish", tf4: '<span class="green">Bullish (Buy)</span>', tfD: "Recovering", keyHold: "Key Hold: $69.20",
+  msZone: "Zone: $69.20 – $71.20", msBull: "Bull Break: Above $71.30", msBear: "Bear Break: Below $69.10", msTarget: "Upside Target: $73.00",
+  expertShort: "<b>Short-Term:</b> ভূ-রাজনৈতিক উত্তেজনা তেলের দামে সাপোর্ট দিচ্ছে।",
+  expertBreak: "<b>Breakout Outlook:</b> $71.30 ভাঙলে $72.50–$73.00 পর্যন্ত র্যালি হতে পারে।",
+  news: [
+   "• <b>Geopolitics:</b> মধ্যপ্রাচ্যে উত্তেজনার কারণে সরবরাহে ঝুঁকি তৈরি হয়েছে।",
+   "• <b>Inventory Data:</b> EIA ক্রুড অয়েল ইনভেন্টরি রিপোর্টে ভোলাটিলিটি বাড়বে।"
+  ],
+  sources: [
+   "<b>FXStreet:</b> ডিপে বায়িং প্রেশার দেখা যাচ্ছে।",
+   "<b>Investing.com:</b> WTI $70 জোনের আশেপাশে কনসলিডেট করছে।",
+   "<b>Reuters:</b> OPEC+ সরবরাহ নীতি বাজারে সাপোর্ট দিচ্ছে।",
+   "<b>TradingView:</b> 4H চার্টে বুলিশ মোমেন্টাম তৈরি হচ্ছে।",
+   "<b>FXEmpire:</b> $71.20 প্রথম শক্তিশালী রেজিস্ট্যান্স।",
+   "<b>LiteFinance:</b> রেঞ্জের নিচে এন্ট্রি নিরাপদ।",
+   "<b>Traders Union:</b> ইন্ট্রাডে ট্রেন্ড পজিটিভ।"
+  ]
+ },
+ BTC: {
+  title: "BTC/USD (BITCOIN)",
+  price: "$94,250",
+  range: "Range: $92,100 – $95,800",
+  line: "0,48 40,35 80,30 120,34 160,20 200,14",
+  lineColor: "#f5c451",
+  signal: "BULLISH / CONSOLIDATION",
+  badge: "Spot ETF Flow & Macro Liquidity",
+  prob: '<b>Bullish Probability:</b> <span class="green">60%</span> | <b>Bearish Probability:</b> <span class="red">40%</span>',
+  pivot: "$93,800",
+  buyEntry: "$92,000 – $92,800", buySL: "$90,800", buyTP: "$95,500 / $97,200 / $99,000",
+  sellEntry: "$95,800 – $96,500", sellSL: "$97,600", sellTP: "$93,500 / $92,000 / $90,500",
+  r3: "$99,500", r2: "$97,500", r1: "$95,800", pdHigh: "PD High: $95,900",
+  s1: "$92,100", s2: "$90,500", s3: "$88,800",
+  tf1: "Neutral-Bull", tf4: '<span class="green">Bullish</span>', tfD: "Uptrend", keyHold: "Key Hold: $92,000",
+  msZone: "Zone: $92,000 – $96,000", msBull: "Bull Break: Above $96,200", msBear: "Bear Break: Below $91,500", msTarget: "Upside Target: $100,000",
+  expertShort: "<b>Short-Term:</b> বিটকয়েন শক্তিশালী সাপোর্ট জোনের ওপরে অবস্থান করছে।",
+  expertBreak: "<b>Breakout Outlook:</b> $96,200 ব্রেক করলে দ্রুত $99K–$100K টেস্ট করতে পারে।",
+  news: [
+   "• <b>Institutional Flow:</b> স্পট ETF ইনফ্লো বাজারের সেন্টিমেন্ট ধরে রেখেছে।",
+   "• <b>Macro Focus:</b> ফেডের রেট সিদ্ধান্তের আগে ক্রিপ্টো মার্কেটে ভোলাটিলিটি বেশি।"
+  ],
+  sources: [
+   "<b>CoinCodex:</b> শর্ট-টার্ম সেন্টিমেন্ট বুলিশ।",
+   "<b>Investing.com:</b> $92K গুরুত্বপূর্ণ সাপোর্ট।",
+   "<b>FXStreet:</b> রেজিস্ট্যান্স ব্রেকআউটের অপেক্ষায় বায়াররা।",
+   "<b>TradingView:</b> ডেইলি ট্রেন্ড এখনো আপওয়ার্ড।",
+   "<b>Reuters:</b> ডিজিটাল অ্যাসেটে প্রাতিষ্ঠানিক আগ্রহ অব্যাহত।",
+   "<b>LiteFinance:</b> ডিপে লিমিট অর্ডার সুবিধাজনক।",
+   "<b>Traders Union:</b> মিডিয়াম-টার্ম আউটলুক পজিটিভ।"
+  ]
+ },
+ ETH: {
+  title: "ETH/USD (ETHEREUM)",
+  price: "$3,340",
+  range: "Range: $3,220 – $3,410",
+  line: "0,42 40,36 80,39 120,28 160,24 200,18",
+  lineColor: "#31c48d",
+  signal: "NEUTRAL / BUY-ON-DIP",
+  badge: "Following BTC Momentum & L2 Activity",
+  prob: '<b>Bullish Probability:</b> <span class="green">55%</span> | <b>Bearish Probability:</b> <span class="red">45%</span>',
+  pivot: "$3,320",
+  buyEntry: "$3,220 – $3,260", buySL: "$3,160", buyTP: "$3,390 / $3,480 / $3,560",
+  sellEntry: "$3,410 – $3,450", sellSL: "$3,510", sellTP: "$3,310 / $3,240 / $3,170",
+  r3: "$3,620", r2: "$3,520", r1: "$3,420", pdHigh: "PD High: $3,430",
+  s1: "$3,230", s2: "$3,150", s3: "$3,060",
+  tf1: "Neutral", tf4: '<span class="green">Mild Bullish</span>', tfD: "Consolidating", keyHold: "Key Hold: $3,220",
+  msZone: "Zone: $3,220 – $3,420", msBull: "Bull Break: Above $3,430", msBear: "Bear Break: Below $3,200", msTarget: "Upside Target: $3,600",
+  expertShort: "<b>Short-Term:</b> ETH $3,220 সাপোর্ট ধরে রেখে ধীরে ধীরে রিকভার করছে।",
+  expertBreak: "<b>Breakout Outlook:</b> $3,430 ভাঙলে $3,560 ও $3,600 টার্গেট।",
+  news: [
+   "• <b>Network Activity:</b> লেয়ার-২ ট্রানজেকশন বৃদ্ধি ইকোসিস্টেমে পজিটিভ প্রভাব ফেলছে।",
+   "• <b>BTC Correlation:</b> বিটকয়েনের মুভমেন্টের সাথে ETH-এর সরাসরি প্রভাব রয়েছে।"
+  ],
+  sources: [
+   "<b>CoinCodex:</b> রেঞ্জ বাউন্ড থেকে বুলিশ ব্রেকআউটের সম্ভাবনা।",
+   "<b>Investing.com:</b> $3,220–$3,250 স্ট্রং ডিমান্ড জোন।",
+   "<b>FXStreet:</b> $3,420 রেজিস্ট্যান্স ক্লোজ হলে বুলিশ।",
+   "<b>TradingView:</b> 4H চার্টে সাইডওয়েজ-টু-আপ ট্রেন্ড।",
+   "<b>Reuters:</b> ক্রিপ্টো মার্কেটে সিলেক্টিভ বায়িং চলছে।",
+   "<b>LiteFinance:</b> OCO অর্ডারের মাধ্যমে রিস্ক ম্যানেজ করা ভালো।",
+   "<b>Traders Union:</b> সাপোর্টের কাছে বায়িং সেটআপ।"
+  ]
+ }
+};
+
+function loadAsset(key, btn){
+ const d = assets[key];
+ document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+ if(btn) btn.classList.add('active');
+
+ document.getElementById('assetTitle').innerText = d.title;
+ document.getElementById('assetPrice').innerText = d.price;
+ document.getElementById('assetRange').innerText = d.range;
+ document.getElementById('assetLine').setAttribute('points', d.line);
+ document.getElementById('assetLine').setAttribute('stroke', d.lineColor);
+
+ document.getElementById('signal').innerText = d.signal;
+ document.getElementById('badgeText').innerText = d.badge;
+ document.getElementById('probText').innerHTML = d.prob;
+ document.getElementById('pivotVal').innerText = d.pivot;
+
+ document.getElementById('buyEntry').innerText = d.buyEntry;
+ document.getElementById('buySL').innerText = d.buySL;
+ document.getElementById('buyTP').innerText = d.buyTP;
+ document.getElementById('sellEntry').innerText = d.sellEntry;
+ document.getElementById('sellSL').innerText = d.sellSL;
+ document.getElementById('sellTP').innerText = d.sellTP;
+
+ document.getElementById('r3').innerText = d.r3;
+ document.getElementById('r2').innerText = d.r2;
+ document.getElementById('r1').innerText = d.r1;
+ document.getElementById('pdHigh').innerText = d.pdHigh;
+ document.getElementById('sPivot').innerText = d.pivot;
+ document.getElementById('s1').innerText = d.s1;
+ document.getElementById('s2').innerText = d.s2;
+ document.getElementById('s3').innerText = d.s3;
+
+ document.getElementById('tf1').innerText = d.tf1;
+ document.getElementById('tf4').innerHTML = d.tf4;
+ document.getElementById('tfD').innerText = d.tfD;
+ document.getElementById('keyHold').innerText = d.keyHold;
+
+ document.getElementById('msZone').innerText = d.msZone;
+ document.getElementById('msBull').innerText = d.msBull;
+ document.getElementById('msBear').innerText = d.msBear;
+ document.getElementById('msTarget').innerText = d.msTarget;
+
+ document.getElementById('expertShort').innerHTML = d.expertShort;
+ document.getElementById('expertBreak').innerHTML = d.expertBreak;
+
+ document.getElementById('newsList').innerHTML = d.news.map(n=>`<div class="value">${n}</div>`).join('');
+ document.getElementById('sourcesList').innerHTML = d.sources.map(s=>`<li>${s}</li>`).join('');
+}
+
+loadAsset('EURUSD', document.querySelector('.tab-btn'));
+
 if("serviceWorker" in navigator){
  navigator.serviceWorker.register("./service-worker.js").catch(()=>{});
 }
-
 let installPrompt;
 const installBtn=document.getElementById("installBtn");
-
 window.addEventListener("beforeinstallprompt",e=>{
- e.preventDefault();
- installPrompt=e;
- installBtn.hidden=false;
+ e.preventDefault(); installPrompt=e; installBtn.hidden=false;
 });
-
 installBtn.addEventListener("click",async()=>{
- if(!installPrompt)return;
- await installPrompt.prompt();
- installPrompt=null;
- installBtn.hidden=true;
+ if(!installPrompt)return; await installPrompt.prompt();
+ installPrompt=null; installBtn.hidden=true;
 });
 </script>
 
