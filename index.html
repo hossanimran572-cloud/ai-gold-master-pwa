@@ -1,1037 +1,180 @@
- <!DOCTYPE html>
+ 
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Financial Forecast & Market Dashboard</title>
-  <style>
-    :root {
-      --bg-body: #0b1120;
-      --bg-card: #131c31;
-      --bg-card-hover: #19243e;
-      --bg-input: #0f172a;
-      --border: #23304d;
-      --text-main: #f1f5f9;
-      --text-muted: #94a3b8;
-      --accent-blue: #3b82f6;
-      --accent-blue-hover: #2563eb;
-      --accent-green: #10b981;
-      --accent-green-bg: rgba(16, 185, 129, 0.14);
-      --accent-red: #f43f5e;
-      --accent-red-bg: rgba(244, 63, 94, 0.14);
-      --accent-amber: #f59e0b;
-      --accent-amber-bg: rgba(245, 158, 11, 0.14);
-      --badge-local-bg: rgba(148, 163, 184, 0.15);
-      --badge-local-text: #cbd5e1;
-      --radius: 16px;
-      --radius-sm: 10px;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>AI GOLD MASTER</title>
+<link rel="manifest" href="manifest.json">
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg-body);
-      color: var(--text-main);
-      line-height: 1.5;
-      padding: 16px;
-      min-height: 100vh;
-    }
-
-    .container {
-      max-width: 680px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      padding-bottom: 40px;
-    }
-
-    /* Fixed SVG Sizing */
-    svg {
-      width: 18px;
-      height: 18px;
-      flex-shrink: 0;
-      display: inline-block;
-      vertical-align: middle;
-    }
-    svg.icon-lg {
-      width: 22px;
-      height: 22px;
-    }
-
-    /* Header Card */
-    .header-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .brand-row {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .brand-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, #2563eb, #38bdf8);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #fff;
-      flex-shrink: 0;
-    }
-
-    .brand-title {
-      font-size: 1.2rem;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-    }
-
-    .brand-sub {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    .action-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 11px 14px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-      background: var(--bg-input);
-      color: var(--text-main);
-      font-size: 0.88rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.15s ease, transform 0.1s ease;
-    }
-
-    .btn:active {
-      transform: scale(0.98);
-    }
-
-    .btn-primary {
-      background: var(--accent-blue);
-      border-color: var(--accent-blue);
-      color: #fff;
-    }
-
-    .btn-primary:hover {
-      background: var(--accent-blue-hover);
-    }
-
-    .btn-amber {
-      background: var(--accent-amber-bg);
-      border-color: rgba(245, 158, 11, 0.35);
-      color: #fcd34d;
-    }
-
-    .status-strip {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-    }
-
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.76rem;
-      font-weight: 600;
-      border: 1px solid var(--border);
-      background: var(--bg-input);
-      color: var(--text-muted);
-    }
-
-    .pill-live {
-      background: var(--accent-green-bg);
-      border-color: rgba(16, 185, 129, 0.35);
-      color: #34d399;
-    }
-
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--accent-green);
-      box-shadow: 0 0 8px var(--accent-green);
-    }
-
-    /* Tabs */
-    .tabs {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-    }
-
-    .tab-btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 11px 12px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-      background: var(--bg-card);
-      color: var(--text-muted);
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .tab-btn.active {
-      background: var(--accent-blue);
-      border-color: var(--accent-blue);
-      color: #fff;
-    }
-
-    /* Section Card */
-    .section-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .section-header {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.92rem;
-      font-weight: 700;
-      letter-spacing: 0.03em;
-      text-transform: uppercase;
-      color: var(--text-main);
-    }
-
-    .section-sub {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      margin-top: -8px;
-    }
-
-    /* Asset Cards */
-    .asset-list {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .asset-card {
-      background: #0f172a;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .asset-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-    }
-
-    .asset-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .asset-avatar {
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 700;
-      font-size: 0.78rem;
-      flex-shrink: 0;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-    }
-
-    .asset-name {
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--text-main);
-    }
-
-    .bias-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      margin-top: 4px;
-      padding: 2px 8px;
-      border-radius: 6px;
-      font-size: 0.68rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-    }
-
-    .bias-bullish {
-      background: var(--accent-green-bg);
-      color: #34d399;
-      border: 1px solid rgba(16, 185, 129, 0.35);
-    }
-
-    .bias-bearish {
-      background: var(--accent-red-bg);
-      color: #fb7185;
-      border: 1px solid rgba(244, 63, 94, 0.35);
-    }
-
-    .bias-neutral {
-      background: var(--accent-amber-bg);
-      color: #fcd34d;
-      border: 1px solid rgba(245, 158, 11, 0.35);
-    }
-
-    .asset-right {
-      text-align: right;
-    }
-
-    .price-row {
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 6px;
-    }
-
-    .asset-price {
-      font-size: 1.08rem;
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .source-badge {
-      font-size: 0.65rem;
-      font-weight: 700;
-      padding: 2px 6px;
-      border-radius: 5px;
-      text-transform: uppercase;
-    }
-
-    .source-live {
-      background: var(--accent-green-bg);
-      color: #34d399;
-      border: 1px solid rgba(16, 185, 129, 0.35);
-    }
-
-    .source-local {
-      background: var(--badge-local-bg);
-      color: var(--badge-local-text);
-      border: 1px solid rgba(148, 163, 184, 0.25);
-    }
-
-    .asset-change {
-      font-size: 0.78rem;
-      font-weight: 600;
-      margin-top: 3px;
-    }
-
-    .change-pos { color: #34d399; }
-    .change-neg { color: #fb7185; }
-    .change-muted { color: var(--text-muted); font-size: 0.7rem; }
-
-    .forecast-box {
-      background: #162036;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .forecast-label {
-      font-size: 0.72rem;
-      color: var(--text-muted);
-    }
-
-    .forecast-val {
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--text-main);
-      margin-top: 2px;
-    }
-
-    .btn-edit {
-      padding: 6px 12px;
-      font-size: 0.78rem;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: #1e293b;
-      color: var(--text-main);
-      cursor: pointer;
-      font-weight: 600;
-      flex-shrink: 0;
-    }
-
-    /* Notes / Opinion Boxes */
-    .textarea {
-      width: 100%;
-      min-height: 110px;
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      color: var(--text-main);
-      padding: 12px;
-      font-size: 0.9rem;
-      font-family: inherit;
-      resize: vertical;
-    }
-
-    .input {
-      width: 100%;
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      color: var(--text-main);
-      padding: 10px 12px;
-      font-size: 0.9rem;
-      font-family: inherit;
-    }
-
-    .input:focus, .textarea:focus, select:focus {
-      outline: none;
-      border-color: var(--accent-blue);
-    }
-
-    label.field-label {
-      display: block;
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      margin-bottom: 5px;
-      font-weight: 600;
-    }
-
-    .field-group {
-      margin-bottom: 12px;
-    }
-
-    /* Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(2, 6, 23, 0.78);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 100;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal {
-      width: 100%;
-      max-width: 440px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
-      max-height: 90vh;
-      overflow-y: auto;
-    }
-
-    .modal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-    }
-
-    .modal-title {
-      font-size: 1.05rem;
-      font-weight: 700;
-    }
-
-    .close-btn {
-      background: transparent;
-      border: none;
-      color: var(--text-muted);
-      font-size: 1.4rem;
-      cursor: pointer;
-      line-height: 1;
-      padding: 2px 6px;
-    }
-
-    .hidden { display: none !important; }
-
-    .toast {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #1e293b;
-      border: 1px solid var(--accent-blue);
-      color: #fff;
-      padding: 10px 16px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      z-index: 200;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.25s ease;
-    }
-    .toast.show { opacity: 1; }
-  </style>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#0b1220;
+ color:#fff;
+ font-family:Arial,sans-serif;
+}
+header{
+ background:#121d2e;
+ padding:16px;
+ border-bottom:1px solid #34445a;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+}
+h2{font-size:15px;color:#f5c451}
+.container{padding:12px;max-width:1000px;margin:auto}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:10px;
+}
+.card{
+ background:#172438;
+ border:1px solid #34445a;
+ border-radius:12px;
+ padding:13px;
+ min-width:0;
+}
+.title{font-size:12px;color:#9aabc1}
+.price{font-size:25px;font-weight:bold;margin:10px 0;color:#f5c451}
+.value{font-size:13px;margin-top:10px}
+.green{color:#31c48d}
+.red{color:#f16b76}
+.full{grid-column:1/-1}
+button{
+ background:#f5c451;
+ border:0;
+ padding:10px;
+ border-radius:8px;
+ font-weight:bold;
+}
+ul{padding-left:18px;font-size:12px;line-height:2}
+footer{text-align:center;color:#9aabc1;padding:20px;font-size:11px}
+@media(max-width:480px){
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .price{font-size:20px}
+ .card{padding:10px}
+}
+</style>
 </head>
+
 <body>
-  <div class="container">
-    <!-- Header Card -->
-    <div class="header-card">
-      <div class="brand-row">
-        <div class="brand-icon">
-          <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline>
-            <polyline points="16 7 22 7 22 13"></polyline>
-          </svg>
-        </div>
-        <div>
-          <div class="brand-title">Financial Forecast &amp; Market Dashboard</div>
-          <div class="brand-sub">Live Crypto &amp; TwelveData Fallback &bull; Daily Forecasts &bull; Local Storage</div>
-        </div>
-      </div>
 
-      <div class="action-grid">
-        <button class="btn btn-amber" onclick="openQuickUpdateModal()">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
-            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
-          </svg>
-          Quick Update
-        </button>
-        <button class="btn" onclick="openSettingsModal()">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="3"></circle>
-            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
-          </svg>
-          Settings
-        </button>
-        <button class="btn" onclick="openAddAssetModal()">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="12" y1="5" x2="12" y2="19"></line>
-            <line x1="5" y1="12" x2="19" y2="12"></line>
-          </svg>
-          Add Asset
-        </button>
-        <button class="btn btn-primary" onclick="syncAllData(true)">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="23 4 23 10 17 10"></polyline>
-            <polyline points="1 20 1 14 7 14"></polyline>
-            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
-          </svg>
-          Refresh
-        </button>
-      </div>
+<header>
+ <div>
+  <b>AI <span style="color:#f5c451">GOLD MASTER</span></b>
+  <div class="title">PROFESSIONAL AI TRADING DASHBOARD</div>
+ </div>
+ <button id="installBtn" hidden>INSTALL</button>
+</header>
 
-      <div class="status-strip">
-        <span class="pill pill-live" id="source-status-pill">
-          <span class="dot"></span>
-          <span id="source-status-text">CoinGecko Live + Local Storage</span>
-        </span>
-        <span class="pill" id="countdown-pill">Next sync in 60s</span>
-        <span class="pill" id="last-synced-pill">Last Synced: --</span>
-      </div>
-    </div>
+<div class="container">
+<div class="grid">
 
-    <!-- Tabs -->
-    <div class="tabs">
-      <button class="tab-btn active" id="tab-overview-btn" onclick="switchTab('overview')">
-        Overview &amp; Forecasts
-      </button>
-      <button class="tab-btn" id="tab-news-btn" onclick="switchTab('news')">
-        News &amp; Expert Opinion
-      </button>
-    </div>
+<div class="card">
+ <div class="title">XAUUSD GOLD</div>
+ <div class="price" id="gold">---</div>
+ <div class="value">Market: Waiting for API</div>
+</div>
 
-    <!-- Tab 1: Overview -->
-    <div id="tab-overview" class="section-card">
-      <div class="section-header">Market Overview &amp; Today's Forecast</div>
-      <div class="section-sub">Tap Edit on any card to update price, bias, or forecast</div>
-      <div class="asset-list" id="asset-list"></div>
-    </div>
+<div class="card">
+ <div class="title">DXY INDEX</div>
+ <div class="price" id="dxy">---</div>
+ <div class="value">Market: Waiting for API</div>
+</div>
 
-    <!-- Tab 2: News & Expert Opinion -->
-    <div id="tab-news" class="section-card hidden">
-      <div class="section-header">News Analysis</div>
-      <textarea id="news-input" class="textarea" placeholder="Write key macro news, FOMC/CPI impact, or market catalysts here..."></textarea>
-      <div class="section-header" style="margin-top:6px;">Expert Opinion</div>
-      <textarea id="opinion-input" class="textarea" placeholder="Write your personal trade plan, target ranges, or outlook here..."></textarea>
-      <button class="btn btn-primary" onclick="saveNotes()">Save Notes to Local Storage</button>
-    </div>
-  </div>
+<div class="card full">
+ <h2>AI PREDICTION PANEL</h2>
+ <h3 id="signal">NO SIGNAL</h3>
+ <div class="value">Bullish Probability: --</div>
+ <div class="value">Bearish Probability: --</div>
+ <div class="value">Entry: --</div>
+ <div class="value">Stop Loss: --</div>
+ <div class="value">TP1: -- | TP2: -- | TP3: --</div>
+</div>
 
-  <!-- Edit Asset Modal -->
-  <div class="modal-backdrop" id="edit-modal">
-    <div class="modal">
-      <div class="modal-header">
-        <div class="modal-title" id="edit-modal-title">Edit Asset</div>
-        <button class="close-btn" onclick="closeModal('edit-modal')">&times;</button>
-      </div>
-      <input type="hidden" id="edit-id" />
-      <div class="field-group">
-        <label class="field-label">Price</label>
-        <input type="number" step="any" id="edit-price" class="input" />
-      </div>
-      <div class="field-group">
-        <label class="field-label">Market Bias</label>
-        <select id="edit-bias" class="input">
-          <option value="BULLISH">BULLISH</option>
-          <option value="BEARISH">BEARISH</option>
-          <option value="NEUTRAL">NEUTRAL</option>
-        </select>
-      </div>
-      <div class="field-group">
-        <label class="field-label">Today's Forecast</label>
-        <input type="text" id="edit-forecast" class="input" placeholder="e.g. 3710 - 3750" />
-      </div>
-      <button class="btn btn-primary" style="width:100%;" onclick="saveAssetEdit()">Save Changes</button>
-    </div>
-  </div>
+<div class="card">
+ <h2>TECHNICAL ANALYSIS</h2>
+ <div class="value">EMA 20/50/200: --</div>
+ <div class="value">RSI: --</div>
+ <div class="value">MACD: --</div>
+ <div class="value">ADX: --</div>
+ <div class="value">ATR: --</div>
+</div>
 
-  <!-- Quick Update Modal -->
-  <div class="modal-backdrop" id="quick-modal">
-    <div class="modal">
-      <div class="modal-header">
-        <div class="modal-title">Quick Update Prices</div>
-        <button class="close-btn" onclick="closeModal('quick-modal')">&times;</button>
-      </div>
-      <div id="quick-fields"></div>
-      <button class="btn btn-primary" style="width:100%;" onclick="saveQuickUpdate()">Save All Prices</button>
-    </div>
-  </div>
+<div class="card">
+ <h2>MARKET STRUCTURE</h2>
+ <div class="value">BOS: --</div>
+ <div class="value">CHoCH: --</div>
+ <div class="value">Liquidity: --</div>
+ <div class="value">Order Block: --</div>
+ <div class="value">FVG: --</div>
+</div>
 
-  <!-- Add Asset Modal -->
-  <div class="modal-backdrop" id="add-modal">
-    <div class="modal">
-      <div class="modal-header">
-        <div class="modal-title">Add New Asset</div>
-        <button class="close-btn" onclick="closeModal('add-modal')">&times;</button>
-      </div>
-      <div class="field-group">
-        <label class="field-label">Asset Name (e.g. EUR/USD)</label>
-        <input type="text" id="add-name" class="input" />
-      </div>
-      <div class="field-group">
-        <label class="field-label">Current Price</label>
-        <input type="number" step="any" id="add-price" class="input" />
-      </div>
-      <div class="field-group">
-        <label class="field-label">Today's Forecast</label>
-        <input type="text" id="add-forecast" class="input" />
-      </div>
-      <button class="btn btn-primary" style="width:100%;" onclick="saveNewAsset()">Add Asset</button>
-    </div>
-  </div>
+<div class="card full">
+ <h2>EXPERT OPINION</h2>
+ <div class="value">International Expert Analysis: Waiting for feed</div>
+</div>
 
-  <!-- Settings Modal -->
-  <div class="modal-backdrop" id="settings-modal">
-    <div class="modal">
-      <div class="modal-header">
-        <div class="modal-title">API &amp; Storage Settings</div>
-        <button class="close-btn" onclick="closeModal('settings-modal')">&times;</button>
-      </div>
-      <div class="field-group">
-        <label class="field-label">Free TwelveData API Key</label>
-        <input type="text" id="setting-td-key" class="input" placeholder="Paste your TwelveData API key" />
-      </div>
-      <div class="field-group">
-        <label class="field-label">Optional Google Sheet CSV URL (for future use)</label>
-        <input type="text" id="setting-csv-url" class="input" placeholder="https://docs.google.com/.../pub?output=csv" />
-      </div>
-      <div class="field-group">
-        <button class="btn" style="width:100%; margin-bottom:8px;" onclick="resetSymbolCache()">Clear Cached Fallback Symbols</button>
-        <button class="btn btn-primary" style="width:100%;" onclick="saveSettings()">Save &amp; Sync All</button>
-      </div>
-      <p style="font-size:0.75rem; color:var(--text-muted); margin-top:8px;">
-        Fallback order: <b>US Oil</b> tries WTI/USD, CL, USO, XTI/USD. <b>DXY</b> tries DXY, UUP, DX-Y.NYB. Successful symbols are cached in localStorage to save your 8 credits/min limit.
-      </p>
-    </div>
-  </div>
+<div class="card full">
+ <h2>NEWS ANALYSIS</h2>
+ <div class="value">Latest Gold News: No live feed</div>
+ <div class="value">USD Impact: --</div>
+ <div class="value">Market Sentiment: --</div>
+</div>
 
-  <div class="toast" id="toast"></div>
+<div class="card full">
+ <h2>7 INTERNATIONAL SOURCES</h2>
+ <ul>
+ <li>Investing.com</li>
+ <li>Traders Union</li>
+ <li>CoinCodex</li>
+ <li>LiteFinance</li>
+ <li>Reuters</li>
+ <li>FXStreet</li>
+ <li>TradingView</li>
+ </ul>
+</div>
 
-  <script>
-    const STORAGE_KEY = 'ff_market_dashboard_v2';
-    const SETTINGS_KEY = 'ff_market_settings_v2';
-    const NOTES_KEY = 'ff_market_notes_v2';
-    const SYM_CACHE_KEY = 'ff_td_symbol_cache_v1';
+<div class="card full">
+ <h2>ECONOMIC CALENDAR</h2>
+ <div class="value">High Impact News: API Pending</div>
+ <div class="value">CPI / NFP / FOMC: --</div>
+ <div class="value">Time Zone: Bangladesh (BDT)</div>
+</div>
 
-    // TwelveData Fallback Symbols
-    const TWELVEDATA_FALLBACKS = {
-      'XAU/USD': ['XAU/USD'],
-      'US Oil': ['WTI/USD', 'CL', 'USO', 'XTI/USD'],
-      'DXY': ['DXY', 'UUP', 'DX-Y.NYB']
-    };
+</div>
+</div>
 
-    const DEFAULT_ASSETS = [
-      { id: 'dxy', name: 'DXY', code: '$', color: '#0f766e', price: 105.50, change: null, bias: 'BULLISH', forecast: '105.20 - 106.00', source: 'local', prefix: '', usedSymbol: null },
-      { id: 'xauusd', name: 'XAU/USD', code: 'Au', color: '#854d0e', price: 3682.42, change: 1.02, bias: 'BEARISH', forecast: '3710 - 3750', source: 'local', prefix: '$', usedSymbol: null },
-      { id: 'usoil', name: 'US Oil', code: 'OIL', color: '#334155', price: 68.50, change: null, bias: 'BULLISH', forecast: '68.00 - 70.00', source: 'local', prefix: '$', usedSymbol: null },
-      { id: 'ethusd', name: 'ETH/USD', code: 'ETH', color: '#4338ca', price: 1408.83, change: 3.11, bias: 'BULLISH', forecast: '1450 - 1520', source: 'live', prefix: '$', cgId: 'ethereum' },
-      { id: 'btcusd', name: 'BTC/USD', code: 'BTC', color: '#b45309', price: 44978.00, change: 2.64, bias: 'BULLISH', forecast: '47000 - 48500', source: 'live', prefix: '$', cgId: 'bitcoin' }
-    ];
+<footer>
+AI GOLD MASTER PWA V1.0<br>
+Educational Trading Dashboard
+</footer>
 
-    let assets = [];
-    let settings = { tdKey: '', csvUrl: '' };
-    let symbolCache = {};
-    let countdown = 60;
-    let timerId = null;
+<script>
+if("serviceWorker" in navigator){
+ navigator.serviceWorker.register("./service-worker.js");
+}
 
-    function loadState() {
-      try {
-        const savedAssets = localStorage.getItem(STORAGE_KEY);
-        assets = savedAssets ? JSON.parse(savedAssets) : structuredClone(DEFAULT_ASSETS);
-        const savedSettings = localStorage.getItem(SETTINGS_KEY);
-        if (savedSettings) settings = JSON.parse(savedSettings);
-        const savedCache = localStorage.getItem(SYM_CACHE_KEY);
-        if (savedCache) symbolCache = JSON.parse(savedCache);
-        const savedNotes = localStorage.getItem(NOTES_KEY);
-        if (savedNotes) {
-          const n = JSON.parse(savedNotes);
-          document.getElementById('news-input').value = n.news || '';
-          document.getElementById('opinion-input').value = n.opinion || '';
-        }
-      } catch (e) {
-        assets = structuredClone(DEFAULT_ASSETS);
-      }
-      renderAssets();
-      updateStatusBadge();
-    }
+let installPrompt;
+const installBtn=document.getElementById("installBtn");
 
-    function saveAssets() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(assets));
-    }
+window.addEventListener("beforeinstallprompt",e=>{
+ e.preventDefault();
+ installPrompt=e;
+ installBtn.hidden=false;
+});
 
-    function saveSymbolCache() {
-      localStorage.setItem(SYM_CACHE_KEY, JSON.stringify(symbolCache));
-    }
+installBtn.addEventListener("click",async()=>{
+ if(!installPrompt)return;
+ await installPrompt.prompt();
+ installPrompt=null;
+ installBtn.hidden=true;
+});
+</script>
 
-    function resetSymbolCache() {
-      symbolCache = {};
-      saveSymbolCache();
-      showToast('Cached fallback symbols cleared');
-    }
-
-    function showToast(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.classList.add('show');
-      setTimeout(() => el.classList.remove('show'), 2600);
-    }
-
-    function switchTab(tab) {
-      const ov = document.getElementById('tab-overview');
-      const nw = document.getElementById('tab-news');
-      const b1 = document.getElementById('tab-overview-btn');
-      const b2 = document.getElementById('tab-news-btn');
-      if (tab === 'overview') {
-        ov.classList.remove('hidden'); nw.classList.add('hidden');
-        b1.classList.add('active'); b2.classList.remove('active');
-      } else {
-        nw.classList.remove('hidden'); ov.classList.add('hidden');
-        b2.classList.add('active'); b1.classList.remove('active');
-      }
-    }
-
-    function saveNotes() {
-      const data = {
-        news: document.getElementById('news-input').value,
-        opinion: document.getElementById('opinion-input').value
-      };
-      localStorage.setItem(NOTES_KEY, JSON.stringify(data));
-      showToast('Notes saved locally');
-    }
-
-    function updateStatusBadge() {
-      const el = document.getElementById('source-status-text');
-      const parts = ['CoinGecko Live'];
-      if (settings.tdKey && settings.tdKey.trim()) parts.push('TwelveData Live');
-      if (settings.csvUrl && settings.csvUrl.trim()) parts.push('CSV');
-      parts.push('Local Storage');
-      el.textContent = parts.join(' + ');
-    }
-
-    function formatPrice(asset) {
-      const p = Number(asset.price);
-      if (isNaN(p)) return '--';
-      const formatted = p.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-      return (asset.prefix || '') + formatted;
-    }
-
-    function renderAssets() {
-      const list = document.getElementById('asset-list');
-      list.innerHTML = assets.map(a => {
-        const biasCls = a.bias === 'BULLISH' ? 'bias-bullish' : (a.bias === 'BEARISH' ? 'bias-bearish' : 'bias-neutral');
-        const biasIcon = a.bias === 'BULLISH' ? '▲' : (a.bias === 'BEARISH' ? '▼' : '●');
-        const srcCls = a.source === 'live' ? 'source-live' : 'source-local';
-        const srcLabel = a.source === 'live' ? 'LIVE' : 'LOCAL';
-        let changeHtml = '';
-        if (typeof a.change === 'number') {
-          const cCls = a.change >= 0 ? 'change-pos' : 'change-neg';
-          const sign = a.change >= 0 ? '+' : '';
-          changeHtml = `<div class="asset-change ${cCls}">${sign}${a.change.toFixed(2)}% (24h)</div>`;
-        } else if (a.usedSymbol) {
-          changeHtml = `<div class="asset-change change-muted">via ${a.usedSymbol}</div>`;
-        }
-
-        return `
-          <div class="asset-card">
-            <div class="asset-top">
-              <div class="asset-left">
-                <div class="asset-avatar" style="background:${a.color || '#334155'}">${a.code || a.name.slice(0,3).toUpperCase()}</div>
-                <div>
-                  <div class="asset-name">${a.name}</div>
-                  <div class="bias-badge ${biasCls}">${biasIcon} ${a.bias}</div>
-                </div>
-              </div>
-              <div class="asset-right">
-                <div class="price-row">
-                  <span class="asset-price">${formatPrice(a)}</span>
-                  <span class="source-badge ${srcCls}">${srcLabel}</span>
-                </div>
-                ${changeHtml}
-              </div>
-            </div>
-            <div class="forecast-box">
-              <div>
-                <div class="forecast-label">Today's Forecast</div>
-                <div class="forecast-val">${a.forecast || 'Not set'}</div>
-              </div>
-              <button class="btn-edit" onclick="openEditModal('${a.id}')">Edit</button>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    // CoinGecko Live Fetch for Crypto
-    async function fetchCoinGecko() {
-      const cryptoAssets = assets.filter(a => a.cgId);
-      if (!cryptoAssets.length) return;
-      const ids = cryptoAssets.map(a => a.cgId).join(',');
-      try {
-        const res = await fetch(`https://api.coingecko.com/api/v3/simple/price?ids=${ids}&vs_currencies=usd&include_24hr_change=true`);
-        const data = await res.json();
-        cryptoAssets.forEach(a => {
-          if (data[a.cgId] && typeof data[a.cgId].usd === 'number') {
-            a.price = data[a.cgId].usd;
-            a.change = data[a.cgId].usd_24h_change ?? a.change;
-            a.source = 'live';
-          }
-        });
-      } catch (e) {
-        console.warn('CoinGecko fetch error', e);
-      }
-    }
-
-    // TwelveData Single Symbol Fetch
-    async function fetchSingleTwelveData(symbol, apiKey) {
-      const url = `https://api.twelvedata.com/price?symbol=${encodeURIComponent(symbol)}&apikey=${encodeURIComponent(apiKey)}`;
-      const res = await fetch(url);
-      const data = await res.json();
-      if (data && data.price && !isNaN(parseFloat(data.price))) {
-        return parseFloat(data.price);
-      }
-      return null;
-    }
-
-    // TwelveData Fallback Fetch with Symbol Caching
-    async function fetchTwelveDataWithFallback(assetName, apiKey) {
-      const baseList = TWELVEDATA_FALLBACKS[assetName] || [assetName];
-      const cached = symbolCache[assetName];
-      const candidates = cached ? [cached] : baseList;
-
-      for (const sym of candidates) {
-        try {
-          const price = await fetchSingleTwelveData(sym, apiKey);
-          if (price !== null) {
-            if (!cached) {
-              symbolCache[assetName] = sym;
-              saveSymbolCache();
-            }
-            return { price, usedSymbol: sym };
-          }
-        } catch (err) {
-          continue;
-        }
-      }
-      return null;
-    }
-
-    async function fetchTwelveDataAll() {
-      const apiKey = (settings.tdKey || '').trim();
-      if (!apiKey) return;
-      const tdAssets = assets.filter(a => TWELVEDATA_FALLBACKS[a.name]);
-      for (const asset of tdAssets) {
-        const result = await fetchTwelveDataWithFallback(asset.name, apiKey);
-        if (result) {
-          asset.price = result.price;
-          asset.source = 'live';
-          asset.usedSymbol = result.usedSymbol;
-        }
-      }
-    }
-
-    async function syncAllData(manual = false) {
-      if (manual) showToast('Syncing live prices...');
-      await Promise.all([fetchCoinGecko(), fetchTwelveDataAll()]);
-      saveAssets();
-      renderAssets();
-      const now = new Date();
-      document.getElementById('last-synced-pill').textContent = 'Last Synced: ' + now.toLocaleTimeString();
-      countdown = 60;
-      if (manual) showToast('Sync complete');
-    }
-
-    function startTimer() {
-      if (timerId) clearInterval(timerId);
-      timerId = setInterval(() => {
-        countdown--;
-        if (countdown <= 0) {
-          syncAllData(false);
-        }
-        document.getElementById('countdown-pill').textContent = `Next sync in ${countdown}s`;
-      }, 1000);
-    }
-
-    // Modals
-    function openEditModal(id) {
-      const a = assets.find(x => x.id === id);
-      if (!a) return;
-      document.getElementById('edit-id').value = a.id;
-      document.getElementById('edit-modal-title').textContent = 'Edit ' + a.name;
-      document.getElementById('edit-price').value = a.price;
-      document.getElementById('edit-bias').value = a.bias;
-      document.getElementById('edit-forecast').value = a.forecast || '';
-      document.getElementById('edit-modal').classList.add('open');
-    }
-
-    function saveAssetEdit() {
-      const id = document.getElementById('edit-id').value;
-      const a = assets.find(x => x.id === id);
-      if (!a) return;
-      a.price = parseFloat(document.getElementById('edit-price').value) || a.price;
-      a.bias = document.getElementById('edit-bias').value;
-      a.forecast = document.getElementById('edit-forecast').value;
-      saveAssets();
-      renderAssets();
-      closeModal('edit-modal');
-      showToast(a.name + ' updated');
-    }
-
-    function openQuickUpdateModal() {
-      const box = document.getElementById('quick-fields');
-      box.innerHTML = assets.map(a => `
-        <div class="field-group">
-          <label class="field-label">${a.name} Price</label>
-          <input type="number" step="any" class="input quick-input" data-id="${a.id}" value="${a.price}" />
-        </div>
-      `).join('');
-      document.getElementById('quick-modal').classList.add('open');
-    }
-
-    function saveQuickUpdate() {
-      document.querySelectorAll('.quick-input').forEach(inp => {
-        const a = assets.find(x => x.id === inp.dataset.id);
-        if (a && !isNaN(parseFloat(inp.value))) {
-          a.price = parseFloat(inp.value);
-        }
-      });
-      saveAssets();
-      renderAssets();
-      closeModal('quick-modal');
-      showToast('Prices updated');
-    }
-
-    function openAddAssetModal() {
-      document.getElementById('add-name').value = '';
-      document.getElementById('add-price').value = '';
-      document.getElementById('add-forecast').value = '';
-      document.getElementById('add-modal').classList.add('open');
-    }
-
-    function saveNewAsset() {
-      const name = document.getElementById('add-name').value.trim();
-      if (!name) return;
-      assets.push({
-        id: 'asset_' + Date.now(),
-        name,
-        code: name.slice(0, 3).toUpperCase(),
-        color: '#334155',
-        price: parseFloat(document.getElementById('add-price').value) || 0,
-        change: null,
-        bias: 'NEUTRAL',
-        forecast: document.getElementById('add-forecast').value.trim(),
-        source: 'local',
-        prefix: ''
-      });
-      saveAssets();
-      renderAssets();
-      closeModal('add-modal');
-      showToast(name + ' added');
-    }
-
-    function openSettingsModal() {
-      document.getElementById('setting-td-key').value = settings.tdKey || '';
-      document.getElementById('setting-csv-url').value = settings.csvUrl || '';
-      document.getElementById('settings-modal').classList.add('open');
-    }
-
-    function saveSettings() {
-      settings.tdKey = document.getElementById('setting-td-key').value.trim();
-      settings.csvUrl = document.getElementById('setting-csv-url').value.trim();
-      localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
-      updateStatusBadge();
-      closeModal('settings-modal');
-      syncAllData(true);
-    }
-
-    function closeModal(id) {
-      document.getElementById(id).classList.remove('open');
-    }
-
-    // Init
-    loadState();
-    syncAllData(false);
-    startTimer();
-  </script>
 </body>
 </html>
