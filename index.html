@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -15,6 +15,7 @@
       --gold: #f5b942;
       --green: #22c55e;
       --red: #f43f5e;
+      --blue: #38bdf8;
     }
 
     * {
@@ -27,7 +28,7 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background-color: var(--bg-main);
       color: var(--text-main);
-      padding: 16px 12px 36px;
+      padding: 16px 12px 38px;
       line-height: 1.45;
     }
 
@@ -71,7 +72,6 @@
       cursor: pointer;
     }
 
-    /* Multi-Asset Ticker Strip */
     .asset-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
@@ -267,6 +267,24 @@
     .sr-sup-val { color: #34d399; }
     .sr-piv-val { color: #fbbf24; }
 
+    /* Intel & Forecast Blocks */
+    .intel-box {
+      background: var(--bg-inner);
+      border: 1px solid #1a2335;
+      border-radius: 10px;
+      padding: 10px;
+      margin-top: 8px;
+      font-size: 0.8rem;
+      color: #cbd5e1;
+    }
+
+    .intel-title {
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 4px;
+      font-size: 0.83rem;
+    }
+
     .source-list {
       display: flex;
       flex-direction: column;
@@ -323,7 +341,7 @@
       </button>
       <button type="button" class="asset-pill" id="pill-eurusd" onclick="selectAsset('eurusd')">
         <div class="pill-sym">EUR/USD</div>
-        <div class="pill-price" id="mini-eurusd">1.07155</div>
+        <div class="pill-price" id="mini-eurusd">1.07130</div>
         <div class="pill-src">TwelveData</div>
       </button>
       <button type="button" class="asset-pill" id="pill-usoil" onclick="selectAsset('usoil')">
@@ -364,7 +382,7 @@
       </div>
     </section>
 
-    <!-- AI Prediction & Trade Setup for Selected Asset -->
+    <!-- AI Prediction & Trade Setup -->
     <section class="card">
       <div class="section-kicker" id="setup-kicker">AI PREDICTION &amp; TRADE SETUP — XAU/USD</div>
       <div class="bias-headline" id="bias-text">RANGE / SELL-ON-BOUNCE</div>
@@ -374,7 +392,7 @@
         Bullish Probability: <span class="price-green" id="bull-prob">40%</span> |
         Bearish Probability: <span class="price-red" id="bear-prob">60%</span>
       </div>
-      <div class="pivot-line" id="pivot-display">Pivot Point: $3,659.43</div>
+      <div class="pivot-line" id="pivot-display">Pivot Point: $3,659.96</div>
 
       <table class="setup-table">
         <thead>
@@ -400,6 +418,32 @@
           </tr>
         </tbody>
       </table>
+    </section>
+
+    <!-- News Analysis + Today Forecast + Expert Opinion -->
+    <section class="card">
+      <div class="section-kicker">NEWS ANALYSIS • TODAY FORECAST • EXPERT OPINION</div>
+
+      <div class="intel-box">
+        <div class="intel-title">News Analysis (18 Dec 2026)</div>
+        <p id="news-analysis-text">
+          Strong USD and hawkish Fed rate expectations keep Gold and EUR/USD under pressure, while WTI crude weighs Persian Gulf supply risks against global surplus views and BTC/ETH watch key technical supports.
+        </p>
+      </div>
+
+      <div class="intel-box">
+        <div class="intel-title" id="today-forecast-title">Today Forecast — XAU/USD</div>
+        <p id="today-forecast-text">
+          Trade within the $3,614.65–$3,705.22 range around Pivot $3,659.96; favor sell-on-bounce near resistance or disciplined support reactions with strict SL.
+        </p>
+      </div>
+
+      <div class="intel-box">
+        <div class="intel-title">Expert Opinion</div>
+        <p id="expert-opinion-text">
+          Analysts highlight dollar resilience, central bank rate paths, and resistance rejections as key drivers—avoid chasing extended moves without confirmation.
+        </p>
+      </div>
     </section>
 
     <!-- Resistance & Support -->
@@ -458,9 +502,7 @@
   </div>
 
   <script>
-    // ১. এখানে আপনার TwelveData API Key বসান
     const TWELVE_DATA_API_KEY = "YOUR_TWELVEDATA_API_KEY";
-    // ঐচ্ছিক: TwelveData ফ্রি প্ল্যানে WTI/USD না এলে Google Sheets CSV লিংক এখানে দিন
     const FALLBACK_USOIL_CSV_URL = "";
 
     let selectedAsset = "xauusd";
@@ -478,6 +520,8 @@
         catalyst: "Jan Fed Hike Odds (87%) vs Soft Global PMIs",
         bullProb: 40,
         bearProb: 60,
+        forecast: "Today Forecast (18 Dec 2026): Watch $3,614.65–$3,705.22 range around Pivot $3,659.96. Sell-on-bounce near resistance or support bounce with confirmation.",
+        expert: "Expert View: Hawkish Fed pricing and strong USD cap upside rallies unless buyers reclaim key resistance levels.",
         history: [3642, 3655, 3648, 3664, 3658, 3660]
       },
       eurusd: {
@@ -485,14 +529,16 @@
         short: "EUR/USD",
         decimals: 5,
         prefix: "",
-        price: 1.07155,
+        price: 1.07130,
         high: 1.07480,
         low: 1.06920,
         bias: "BEARISH BELOW 1.07500",
-        catalyst: "Strong USD / Rate Differential Pressure",
+        catalyst: "Hawkish Fed Pricing vs Cautious ECB Outlook",
         bullProb: 42,
         bearProb: 58,
-        history: [1.0731, 1.0726, 1.0722, 1.0719, 1.0717, 1.07155]
+        forecast: "Today Forecast (18 Dec 2026): Below 1.07500 keeps pressure on EUR/USD; watch support zones on dips and rejection near intraday highs.",
+        expert: "Expert View: Rate differentials favor USD firmness unless EUR breaks back above local resistance with momentum.",
+        history: [1.0731, 1.0726, 1.0722, 1.0719, 1.0717, 1.0713]
       },
       usoil: {
         label: "USOIL (WTI CRUDE)",
@@ -500,13 +546,15 @@
         decimals: 2,
         prefix: "$",
         price: null,
-        high: 71.80,
-        low: 69.20,
-        bias: "RANGE / BREAKOUT WATCH",
-        catalyst: "Inventory Shifts & Global Demand Outlook",
-        bullProb: 50,
-        bearProb: 50,
-        history: [70.2, 70.6, 70.3, 70.9, 70.5, 70.7]
+        high: 81.20,
+        low: 76.00,
+        bias: "VOLATILE / SUPPLY-RISK WATCH",
+        catalyst: "Middle East Shipping Risks vs Supply Surplus Views",
+        bullProb: 52,
+        bearProb: 48,
+        forecast: "Today Forecast (18 Dec 2026): Expect sharp swings around Persian Gulf headlines and inventory flows; manage risk tightly on spikes.",
+        expert: "Expert View: Geopolitical supply disruption risks support rebounds, while global supply expectations limit runaway trends without real outages.",
+        history: [76.2, 77.5, 78.1, 79.4, 80.2, 80.8]
       },
       btc: {
         label: "BITCOIN (BTC/USD)",
@@ -516,10 +564,12 @@
         price: null,
         high: null,
         low: null,
-        bias: "MOMENTUM / VOLATILITY WATCH",
-        catalyst: "Live Spot Feed (CoinGecko)",
-        bullProb: 52,
-        bearProb: 48,
+        bias: "KEY SUPPORT / RANGE WATCH",
+        catalyst: "Live Spot Feed (CoinGecko) • Risk Sentiment",
+        bullProb: 50,
+        bearProb: 50,
+        forecast: "Today Forecast (18 Dec 2026): Monitor live spot reaction at dynamic Pivot, S1, and R1 levels; wait for candle confirmation before breakout entries.",
+        expert: "Expert View: Market confidence and liquidity flows drive short-term swings—avoid over-leveraging during sudden spikes.",
         history: []
       },
       eth: {
@@ -530,10 +580,12 @@
         price: null,
         high: null,
         low: null,
-        bias: "MOMENTUM / RANGE WATCH",
-        catalyst: "Live Spot Feed (CoinGecko)",
-        bullProb: 51,
-        bearProb: 49,
+        bias: "KEY SUPPORT / RANGE WATCH",
+        catalyst: "Live Spot Feed (CoinGecko) • ETH/BTC Correlation",
+        bullProb: 50,
+        bearProb: 50,
+        forecast: "Today Forecast (18 Dec 2026): Track ETH against live Pivot and S1/R1 levels while watching BTC direction for confirmation.",
+        expert: "Expert View: Keep stop-losses defined around structural swings as crypto liquidity shifts across sessions.",
         history: []
       }
     };
@@ -595,6 +647,10 @@
       document.getElementById("catalyst-text").textContent = a.catalyst;
       document.getElementById("bull-prob").textContent = `${a.bullProb}%`;
       document.getElementById("bear-prob").textContent = `${a.bearProb}%`;
+
+      document.getElementById("today-forecast-title").textContent = `Today Forecast — ${a.short}`;
+      document.getElementById("today-forecast-text").textContent = a.forecast;
+      document.getElementById("expert-opinion-text").textContent = a.expert;
 
       if (a.history.length >= 2) {
         renderSparkline("active-spark", a.history, "#f5b942");
