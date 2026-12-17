@@ -1,5 +1,4 @@
- 
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -24,7 +23,8 @@ header{
  justify-content:space-between;
  align-items:center;
 }
-h2{font-size:15px;color:#f5c451}
+h2{font-size:15px;color:#f5c451;margin:0 0 8px 0}
+h3{margin:6px 0}
 .container{padding:12px;max-width:1000px;margin:auto}
 .grid{
  display:grid;
@@ -37,25 +37,53 @@ h2{font-size:15px;color:#f5c451}
  border-radius:12px;
  padding:13px;
  min-width:0;
+ overflow-wrap:anywhere;
 }
 .title{font-size:12px;color:#9aabc1}
-.price{font-size:25px;font-weight:bold;margin:10px 0;color:#f5c451}
-.value{font-size:13px;margin-top:10px}
-.green{color:#31c48d}
-.red{color:#f16b76}
+.price{font-size:24px;font-weight:bold;margin:8px 0;color:#f5c451}
+.value{font-size:13px;margin-top:6px;line-height:1.45}
+.chart-box{
+ margin-top:8px;
+ background:#101a29;
+ border:1px solid #28384f;
+ border-radius:8px;
+ padding:6px;
+}
+.chart-box svg{
+ width:100%;
+ height:50px;
+ display:block;
+}
+.green{color:#31c48d;font-weight:bold}
+.red{color:#f16b76;font-weight:bold}
+.gold-txt{color:#f5c451;font-weight:bold}
 .full{grid-column:1/-1}
+.badge{
+ display:inline-block;
+ background:#f5c45122;
+ border:1px solid #f5c451;
+ color:#f5c451;
+ font-size:11px;
+ padding:3px 8px;
+ border-radius:6px;
+ margin-top:4px;
+}
 button{
  background:#f5c451;
  border:0;
  padding:10px;
  border-radius:8px;
  font-weight:bold;
+ cursor:pointer;
 }
-ul{padding-left:18px;font-size:12px;line-height:2}
+ul{padding-left:18px;font-size:12px;line-height:1.8;margin:6px 0}
 footer{text-align:center;color:#9aabc1;padding:20px;font-size:11px}
+table{width:100%;border-collapse:collapse;font-size:12px;margin-top:6px}
+td,th{padding:6px;border-bottom:1px solid #28384f;text-align:left}
+th{color:#9aabc1}
 @media(max-width:480px){
  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- .price{font-size:20px}
+ .price{font-size:19px}
  .card{padding:10px}
 }
 </style>
@@ -66,7 +94,7 @@ footer{text-align:center;color:#9aabc1;padding:20px;font-size:11px}
 <header>
  <div>
   <b>AI <span style="color:#f5c451">GOLD MASTER</span></b>
-  <div class="title">PROFESSIONAL AI TRADING DASHBOARD</div>
+  <div class="title">LIVE DASHBOARD • 17 DEC 2026 (BDT)</div>
  </div>
  <button id="installBtn" hidden>INSTALL</button>
 </header>
@@ -74,89 +102,140 @@ footer{text-align:center;color:#9aabc1;padding:20px;font-size:11px}
 <div class="container">
 <div class="grid">
 
+<!-- LIVE PRICE CARDS -->
 <div class="card">
- <div class="title">XAUUSD GOLD</div>
- <div class="price" id="gold">---</div>
- <div class="value">Market:4b67c3b2bf20491683f7743bf2cd72c9 </div>
+ <div class="title">XAUUSD GOLD (SPOT)</div>
+ <div class="price" id="gold">$3,678.42</div>
+ <div class="chart-box">
+  <svg viewBox="0 0 200 60" preserveAspectRatio="none">
+   <polyline fill="none" stroke="#f5c451" stroke-width="2.5" points="0,48 35,40 70,44 105,28 140,32 175,16 200,20"></polyline>
+  </svg>
+ </div>
+ <div class="value">Range: $3,652.98 – $3,686.88</div>
 </div>
 
 <div class="card">
  <div class="title">DXY INDEX</div>
- <div class="price" id="dxy">---</div>
- <div class="value">Market:4b67c3b2bf20491683f7743bf2cd72c9 </div>
+ <div class="price green" id="dxy">106.109</div>
+ <div class="chart-box">
+  <svg viewBox="0 0 200 60" preserveAspectRatio="none">
+   <polyline fill="none" stroke="#f16b76" stroke-width="2.5" points="0,18 35,24 70,20 105,34 140,30 175,44 200,40"></polyline>
+  </svg>
+ </div>
+ <div class="value">Day: <span class="red">-0.48%</span> (Prev High: 106.65)</div>
 </div>
 
+<!-- AI PREDICTION & TRADE SETUP -->
 <div class="card full">
- <h2>AI PREDICTION PANEL</h2>
- <h3 id="signal">NO SIGNAL</h3>
- <div class="value">Bullish Probability: --</div>
- <div class="value">Bearish Probability: --</div>
- <div class="value">Entry: --</div>
- <div class="value">Stop Loss: --</div>
- <div class="value">TP1: -- | TP2: -- | TP3: --</div>
+ <h2>AI PREDICTION & TRADE SETUP</h2>
+ <h3 id="signal" class="gold-txt">RANGE / SELL-ON-BOUNCE</h3>
+ <div class="badge">Fed Hike Bets (Jan) vs Soft US PMI (51.3)</div>
+ <div class="value"><b>Bullish Probability:</b> <span class="green">45%</span> | <b>Bearish Probability:</b> <span class="red">55%</span></div>
+ <div class="value"><b>Pivot Point:</b> <span class="gold-txt">$3,661.03</span></div>
+ <table>
+  <tr>
+   <th>Setup</th>
+   <th>Entry Zone</th>
+   <th>Stop Loss</th>
+   <th>TP1 / TP2 / TP3</th>
+  </tr>
+  <tr>
+   <td class="green">BUY</td>
+   <td>$3,625 – $3,640</td>
+   <td>$3,615</td>
+   <td>$3,690 / $3,740 / $3,800</td>
+  </tr>
+  <tr>
+   <td class="red">SELL</td>
+   <td>$3,690 – $3,700</td>
+   <td>$3,712</td>
+   <td>$3,640 / $3,582 / $3,528</td>
+  </tr>
+ </table>
+</div>
+
+<!-- SUPPORT / RESISTANCE -->
+<div class="card">
+ <h2>RESISTANCE</h2>
+ <div class="value">R3: <span class="red">$3,805.71</span></div>
+ <div class="value">R2: <span class="red">$3,758.28</span></div>
+ <div class="value">R1: <span class="red">$3,708.46</span></div>
+ <div class="value">PD High: $3,710.85</div>
 </div>
 
 <div class="card">
- <h2>TECHNICAL ANALYSIS</h2>
- <div class="value">EMA 20/50/200: --</div>
- <div class="value">RSI: --</div>
- <div class="value">MACD: --</div>
- <div class="value">ADX: --</div>
- <div class="value">ATR: --</div>
+ <h2>SUPPORT</h2>
+ <div class="value">Pivot: <span class="gold-txt">$3,661.03</span></div>
+ <div class="value">S1: <span class="green">$3,611.21</span></div>
+ <div class="value">S2: <span class="green">$3,563.78</span></div>
+ <div class="value">S3: <span class="green">$3,513.96</span></div>
+</div>
+
+<!-- TECHNICAL & STRUCTURE -->
+<div class="card">
+ <h2>TECHNICAL VIEW</h2>
+ <div class="value">15M / 1H: <span class="gold-txt">Neutral</span></div>
+ <div class="value">4H Trend: <span class="red">Bearish (Sell)</span></div>
+ <div class="value">Daily: <span class="gold-txt">Consolidating</span></div>
+ <div class="value">Key Hold: $3,625–$3,640</div>
 </div>
 
 <div class="card">
  <h2>MARKET STRUCTURE</h2>
- <div class="value">BOS: --</div>
- <div class="value">CHoCH: --</div>
- <div class="value">Liquidity: --</div>
- <div class="value">Order Block: --</div>
- <div class="value">FVG: --</div>
+ <div class="value">Zone: $3,625 – $3,700</div>
+ <div class="value">Bull Break: Above $3,700</div>
+ <div class="value">Bear Break: Below $3,625</div>
+ <div class="value">Upside Target: $3,850</div>
 </div>
 
+<!-- EXPERT OPINION -->
 <div class="card full">
- <h2>EXPERT OPINION</h2>
- <div class="value">International Expert Analysis: Waiting for feed</div>
+ <h2>EXPERT OPINION & FORECAST</h2>
+ <div class="value"><b>Short-Term:</b> গোল্ড বর্তমানে $3,625–$3,700 জোনের ভেতরে কনসলিডেট করছে। জানুয়ারিতে ফেডের রেট হাইকের সম্ভাবনা (৮০%) ডলারকে শক্তিশালী রাখায় $3,690–$3,700 জোনে সেলারদের চাপ রয়েছে।</div>
+ <div class="value"><b>Breakout Outlook:</b> $3,700-এর উপরে ক্লোজ দিলে $3,758 ও $3,850 পর্যন্ত যেতে পারে। নিচে $3,600 ভাঙলে $3,450 পর্যন্ত পতনের ঝুঁকি আছে।</div>
 </div>
 
+<!-- NEWS ANALYSIS -->
 <div class="card full">
  <h2>NEWS ANALYSIS</h2>
- <div class="value">Latest Gold News: No live feed</div>
- <div class="value">USD Impact: --</div>
- <div class="value">Market Sentiment: --</div>
+ <div class="value">• <b>US Retail Sales (0.7%):</b> প্রত্যাশার (0.4%) চেয়ে ভালো আসায় DXY 106-এর উপরে উঠে গোল্ডে চাপ তৈরি করেছে।</div>
+ <div class="value">• <b>US Flash PMI (51.3):</b> আগের 53.7 থেকে কমে যাওয়ায় গোল্ডে নিচ থেকে ($3,646) বায়ারদের সাপোর্ট এসেছে।</div>
+ <div class="value">• <b>Oil & Geopolitics:</b> হরমুজ প্রণালীতে উত্তেজনায় তেলের দাম ৩%+ বেড়েছে, যা মূল্যস্ফীতির আশঙ্কা বাড়িয়েছে।</div>
 </div>
 
+<!-- 7 INTERNATIONAL SOURCES -->
 <div class="card full">
  <h2>7 INTERNATIONAL SOURCES</h2>
  <ul>
- <li>Investing.com</li>
- <li>Traders Union</li>
- <li>CoinCodex</li>
- <li>LiteFinance</li>
- <li>Reuters</li>
- <li>FXStreet</li>
- <li>TradingView</li>
+  <li><b>FXStreet:</b> XAU/USD এখনো "sell-on-bounce"; $3,700 ভাঙলে $3,850।</li>
+  <li><b>FXEmpire:</b> DXY 106.38 ধরে রেখেছে; গোল্ড Pivot $3,659.43, R1 $3,705.22।</li>
+  <li><b>Investing.com:</b> DXY 21 মাসের সর্বোচ্চ (106.65) ছুঁয়ে সামান্য নিচে ট্রেড করছে।</li>
+  <li><b>Reuters:</b> ECB ডিপোজিট রেট ২৫ বেসিস পয়েন্ট বাড়িয়ে 2.75% করেছে।</li>
+  <li><b>TradingView / FXNX:</b> আজকের Pivot $3,661.03, R1 $3,708.46, S1 $3,611.21।</li>
+  <li><b>Mitrade:</b> $3,625–$3,640 সাপোর্ট হোল্ড করলে $3,690–$3,700 রিটেস্ট করবে।</li>
+  <li><b>GOFX AI:</b> ইন্ট্রাডে ট্রেন্ড Neutral-to-Sell; ৪-ঘণ্টার চার্টে ডাউনট্রেন্ড।</li>
  </ul>
 </div>
 
+<!-- ECONOMIC CALENDAR -->
 <div class="card full">
- <h2>ECONOMIC CALENDAR</h2>
- <div class="value">High Impact News:4b67c3b2bf20491683f7743bf2cd72c9 </div>
- <div class="value">CPI / NFP / FOMC: --</div>
- <div class="value">Time Zone: Bangladesh (BDT)</div>
+ <h2>ECONOMIC CALENDAR (BDT)</h2>
+ <div class="value">• <b>Thu 17 Dec:</b> ECB & BoE Rate Decisions (High Impact)</div>
+ <div class="value">• <b>Thu 17 Dec (7:30 PM BDT):</b> USD Philly Fed Manufacturing Index</div>
+ <div class="value">• <b>Fri 18 Dec (9:00 PM BDT):</b> USD UoM Consumer Sentiment & Inflation Expectations</div>
 </div>
 
 </div>
 </div>
 
 <footer>
-AI GOLD MASTER PWA V1.0<br>
-Educational Trading Dashboard
+AI GOLD MASTER PWA V1.1 • Updated 17 Dec 2026<br>
+Educational Trading Dashboard • Trade with Proper Risk Management
 </footer>
 
 <script>
 if("serviceWorker" in navigator){
- navigator.serviceWorker.register("./service-worker.js");
+ navigator.serviceWorker.register("./service-worker.js").catch(()=>{});
 }
 
 let installPrompt;
