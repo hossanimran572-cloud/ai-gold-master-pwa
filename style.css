@@ -1,0 +1,78 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 14px;
+  background: #080f1c;
+  color: #e8edf5;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  background: #111d30;
+  border: 1px solid #b58b35;
+  border-radius: 14px;
+  padding: 18px;
+  margin-bottom: 16px;
+}
+
+h1, h2, h3 {
+  color: #e8bd58;
+}
+
+.card {
+  background: #111d30;
+  border: 1px solid #263750;
+  border-radius: 12px;
+  padding: 15px;
+  margin-bottom: 12px;
+}
+
+.buy {
+  color: #20d58a;
+  font-weight: bold;
+}
+
+.sell {
+  color: #ff6262;
+  font-weight: bold;
+}
+
+.no-trade {
+  color: #f5c451;
+  font-weight: bold;
+}
+
+button {
+  background: #c49a43;
+  color: #08111e;
+  border: none;
+  border-radius: 8px;
+  padding: 11px 16px;
+  font-weight: bold;
+}
+
+input, select {
+  width: 100%;
+  padding: 11px;
+  margin: 6px 0;
+  border-radius: 7px;
+  background: #0b1525;
+  color: white;
+  border: 1px solid #34445e;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+@media (max-width: 600px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
