@@ -1,799 +1,185 @@
- <!DOCTYPE html>
+ 
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI GOLD MASTER — Multi-Asset Live Dashboard</title>
-  <style>
-    :root {
-      --bg-main: #090d14;
-      --bg-card: #101622;
-      --bg-inner: #0b0f18;
-      --border-card: #1e283a;
-      --text-main: #f3f6fb;
-      --text-muted: #8f9bb3;
-      --gold: #f5b942;
-      --green: #22c55e;
-      --red: #f43f5e;
-      --blue: #38bdf8;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: var(--bg-main);
-      color: var(--text-main);
-      padding: 16px 12px 38px;
-      line-height: 1.45;
-    }
-
-    .app-wrap {
-      max-width: 560px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .top-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-    }
-
-    .brand-title {
-      font-size: 1.15rem;
-      font-weight: 800;
-      letter-spacing: 0.4px;
-      color: #ffffff;
-    }
-
-    .brand-sub {
-      font-size: 0.74rem;
-      color: var(--text-muted);
-      margin-top: 2px;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-
-    .mini-refresh {
-      background: var(--bg-card);
-      color: var(--text-main);
-      border: 1px solid var(--border-card);
-      border-radius: 8px;
-      padding: 6px 10px;
-      font-size: 0.75rem;
-      cursor: pointer;
-    }
-
-    .asset-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
-      gap: 8px;
-    }
-
-    .asset-pill {
-      background: var(--bg-card);
-      border: 1px solid var(--border-card);
-      border-radius: 10px;
-      padding: 8px;
-      text-align: left;
-      cursor: pointer;
-      color: var(--text-main);
-      transition: background-color 0.2s ease, border-color 0.2s ease;
-    }
-
-    .asset-pill.active {
-      border-color: var(--gold);
-      background: rgba(245, 185, 66, 0.1);
-    }
-
-    .pill-sym {
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--text-muted);
-    }
-
-    .pill-price {
-      font-size: 0.88rem;
-      font-weight: 800;
-      margin-top: 2px;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .pill-src {
-      font-size: 0.62rem;
-      color: #64748b;
-      margin-top: 2px;
-    }
-
-    .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-card);
-      border-radius: 14px;
-      padding: 14px;
-      transition: background-color 0.25s ease, border-color 0.25s ease;
-    }
-
-    .two-col {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
-    .metric-label {
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-    }
-
-    .metric-price {
-      font-size: 1.42rem;
-      font-weight: 800;
-      margin-top: 4px;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .price-gold { color: var(--gold); }
-    .price-green { color: var(--green); }
-    .price-red { color: var(--red); }
-
-    .spark-box {
-      margin-top: 10px;
-      background: var(--bg-inner);
-      border: 1px solid #172030;
-      border-radius: 10px;
-      padding: 8px;
-      height: 64px;
-      display: flex;
-      align-items: center;
-    }
-
-    .spark-box svg {
-      width: 100%;
-      height: 100%;
-      overflow: visible;
-    }
-
-    .metric-foot {
-      margin-top: 8px;
-      font-size: 0.78rem;
-      color: #cbd5e1;
-    }
-
-    .flash-up {
-      background-color: rgba(34, 197, 94, 0.16) !important;
-      border-color: var(--green) !important;
-    }
-
-    .flash-down {
-      background-color: rgba(244, 63, 94, 0.16) !important;
-      border-color: var(--red) !important;
-    }
-
-    .section-kicker {
-      font-size: 0.74rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      letter-spacing: 0.6px;
-      text-transform: uppercase;
-      margin-bottom: 6px;
-    }
-
-    .bias-headline {
-      font-size: 1.15rem;
-      font-weight: 800;
-      color: var(--gold);
-      margin-bottom: 8px;
-    }
-
-    .catalyst-pill {
-      display: inline-block;
-      font-size: 0.76rem;
-      color: #fde68a;
-      background: rgba(245, 185, 66, 0.08);
-      border: 1px solid rgba(245, 185, 66, 0.45);
-      border-radius: 8px;
-      padding: 5px 10px;
-      margin-bottom: 10px;
-    }
-
-    .prob-row {
-      font-size: 0.86rem;
-      font-weight: 600;
-      margin-bottom: 6px;
-    }
-
-    .pivot-line {
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: #e2e8f0;
-      margin-bottom: 10px;
-    }
-
-    .setup-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.8rem;
-    }
-
-    .setup-table th {
-      text-align: left;
-      color: var(--text-muted);
-      font-weight: 600;
-      padding: 6px 4px;
-      border-bottom: 1px solid #1d2738;
-    }
-
-    .setup-table td {
-      padding: 9px 4px;
-      border-bottom: 1px solid #151d2b;
-      vertical-align: top;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .setup-table tr:last-child td { border-bottom: none; }
-    .side-buy { color: var(--green); font-weight: 800; }
-    .side-sell { color: var(--red); font-weight: 800; }
-
-    .sr-card-title {
-      font-size: 0.8rem;
-      font-weight: 800;
-      letter-spacing: 0.5px;
-      margin-bottom: 8px;
-      text-transform: uppercase;
-    }
-
-    .sr-title-res { color: #f87171; }
-    .sr-title-sup { color: #4ade80; }
-
-    .sr-row {
-      font-size: 0.92rem;
-      font-weight: 700;
-      margin-bottom: 7px;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .sr-row:last-child { margin-bottom: 0; }
-    .sr-res-val { color: #fb7185; }
-    .sr-sup-val { color: #34d399; }
-    .sr-piv-val { color: #fbbf24; }
-
-    /* Intel & Forecast Blocks */
-    .intel-box {
-      background: var(--bg-inner);
-      border: 1px solid #1a2335;
-      border-radius: 10px;
-      padding: 10px;
-      margin-top: 8px;
-      font-size: 0.8rem;
-      color: #cbd5e1;
-    }
-
-    .intel-title {
-      font-weight: 700;
-      color: #ffffff;
-      margin-bottom: 4px;
-      font-size: 0.83rem;
-    }
-
-    .source-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-top: 8px;
-    }
-
-    .source-item {
-      background: var(--bg-inner);
-      border: 1px solid #1a2335;
-      border-radius: 10px;
-      padding: 9px 10px;
-      font-size: 0.8rem;
-    }
-
-    .source-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 3px;
-    }
-
-    .source-name { font-weight: 700; color: #ffffff; }
-
-    .badge {
-      font-size: 0.68rem;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 999px;
-      text-transform: uppercase;
-    }
-
-    .badge-bear { background: rgba(244, 63, 94, 0.16); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.4); }
-    .badge-neutral { background: rgba(245, 185, 66, 0.15); color: #fde68a; border: 1px solid rgba(245, 185, 66, 0.4); }
-    .source-desc { color: #cbd5e1; font-size: 0.77rem; }
-  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080f1c">
+  <title>AI GOLD MASTER V9.0</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-  <div class="app-wrap">
-    <header class="top-header">
-      <div>
-        <div class="brand-title">AI GOLD MASTER</div>
-        <div class="brand-sub" id="bdt-subtitle">LIVE DASHBOARD • 18 DEC 2026 (BDT)</div>
-      </div>
-      <button type="button" class="mini-refresh" id="refresh-btn">Sync Now</button>
-    </header>
 
-    <!-- 5 Asset Selector Strip -->
-    <section class="asset-grid" aria-label="Asset Selector">
-      <button type="button" class="asset-pill active" id="pill-xauusd" onclick="selectAsset('xauusd')">
-        <div class="pill-sym">XAU/USD</div>
-        <div class="pill-price" id="mini-xauusd">$3,660.00</div>
-        <div class="pill-src">TwelveData</div>
-      </button>
-      <button type="button" class="asset-pill" id="pill-eurusd" onclick="selectAsset('eurusd')">
-        <div class="pill-sym">EUR/USD</div>
-        <div class="pill-price" id="mini-eurusd">1.07130</div>
-        <div class="pill-src">TwelveData</div>
-      </button>
-      <button type="button" class="asset-pill" id="pill-usoil" onclick="selectAsset('usoil')">
-        <div class="pill-sym">USOIL</div>
-        <div class="pill-price" id="mini-usoil">Loading...</div>
-        <div class="pill-src">WTI / CSV</div>
-      </button>
-      <button type="button" class="asset-pill" id="pill-btc" onclick="selectAsset('btc')">
-        <div class="pill-sym">BTC/USD</div>
-        <div class="pill-price" id="mini-btc">Loading...</div>
-        <div class="pill-src">CoinGecko</div>
-      </button>
-      <button type="button" class="asset-pill" id="pill-eth" onclick="selectAsset('eth')">
-        <div class="pill-sym">ETH/USD</div>
-        <div class="pill-price" id="mini-eth">Loading...</div>
-        <div class="pill-src">CoinGecko</div>
-      </button>
-    </section>
+<header>
+  <h1>👑 AI GOLD MASTER V9.0</h1>
+  <p>FULL PROFESSIONAL TRADING DASHBOARD</p>
+  <p id="connectionStatus">API Not Connected</p>
+  <p>Time Zone: Asia/Dhaka | Mode: Conservative</p>
+</header>
 
-    <!-- Active Asset Hero + DXY -->
-    <section class="two-col">
-      <div class="card" id="card-active">
-        <div class="metric-label" id="active-label">XAUUSD GOLD (SPOT)</div>
-        <div class="metric-price price-gold" id="active-price">$3,660.00</div>
-        <div class="spark-box">
-          <svg viewBox="0 0 180 50" id="active-spark"></svg>
-        </div>
-        <div class="metric-foot" id="active-range">Range: $3,614.65 – $3,705.22</div>
-      </div>
-
-      <div class="card" id="card-dxy">
-        <div class="metric-label">DXY INDEX</div>
-        <div class="metric-price price-green" id="dxy-price">106.380</div>
-        <div class="spark-box">
-          <svg viewBox="0 0 180 50" id="dxy-spark"></svg>
-        </div>
-        <div class="metric-foot" id="dxy-meta">Fed Hawkish • Dollar Firm</div>
-      </div>
-    </section>
-
-    <!-- AI Prediction & Trade Setup -->
-    <section class="card">
-      <div class="section-kicker" id="setup-kicker">AI PREDICTION &amp; TRADE SETUP — XAU/USD</div>
-      <div class="bias-headline" id="bias-text">RANGE / SELL-ON-BOUNCE</div>
-      <div class="catalyst-pill" id="catalyst-text">Jan Fed Hike Odds (87%) vs Soft Global PMIs</div>
-
-      <div class="prob-row">
-        Bullish Probability: <span class="price-green" id="bull-prob">40%</span> |
-        Bearish Probability: <span class="price-red" id="bear-prob">60%</span>
-      </div>
-      <div class="pivot-line" id="pivot-display">Pivot Point: $3,659.96</div>
-
-      <table class="setup-table">
-        <thead>
-          <tr>
-            <th>Setup</th>
-            <th>Entry Zone</th>
-            <th>Stop Loss</th>
-            <th>TP1 / TP2 / TP3</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td class="side-buy">BUY</td>
-            <td id="buy-entry">—</td>
-            <td id="buy-sl">—</td>
-            <td id="buy-tp">—</td>
-          </tr>
-          <tr>
-            <td class="side-sell">SELL</td>
-            <td id="sell-entry">—</td>
-            <td id="sell-sl">—</td>
-            <td id="sell-tp">—</td>
-          </tr>
-        </tbody>
-      </table>
-    </section>
-
-    <!-- News Analysis + Today Forecast + Expert Opinion -->
-    <section class="card">
-      <div class="section-kicker">NEWS ANALYSIS • TODAY FORECAST • EXPERT OPINION</div>
-
-      <div class="intel-box">
-        <div class="intel-title">News Analysis (18 Dec 2026)</div>
-        <p id="news-analysis-text">
-          Strong USD and hawkish Fed rate expectations keep Gold and EUR/USD under pressure, while WTI crude weighs Persian Gulf supply risks against global surplus views and BTC/ETH watch key technical supports.
-        </p>
-      </div>
-
-      <div class="intel-box">
-        <div class="intel-title" id="today-forecast-title">Today Forecast — XAU/USD</div>
-        <p id="today-forecast-text">
-          Trade within the $3,614.65–$3,705.22 range around Pivot $3,659.96; favor sell-on-bounce near resistance or disciplined support reactions with strict SL.
-        </p>
-      </div>
-
-      <div class="intel-box">
-        <div class="intel-title">Expert Opinion</div>
-        <p id="expert-opinion-text">
-          Analysts highlight dollar resilience, central bank rate paths, and resistance rejections as key drivers—avoid chasing extended moves without confirmation.
-        </p>
-      </div>
-    </section>
-
-    <!-- Resistance & Support -->
-    <section class="two-col">
-      <div class="card">
-        <div class="sr-card-title sr-title-res">RESISTANCE</div>
-        <div class="sr-row">R3: <span class="sr-res-val" id="r3-val">—</span></div>
-        <div class="sr-row">R2: <span class="sr-res-val" id="r2-val">—</span></div>
-        <div class="sr-row">R1: <span class="sr-res-val" id="r1-val">—</span></div>
-        <div class="sr-row">PD High: <span class="sr-res-val" id="pdh-val">—</span></div>
-      </div>
-
-      <div class="card">
-        <div class="sr-card-title sr-title-sup">SUPPORT</div>
-        <div class="sr-row">Pivot: <span class="sr-piv-val" id="piv-val">—</span></div>
-        <div class="sr-row">S1: <span class="sr-sup-val" id="s1-val">—</span></div>
-        <div class="sr-row">S2: <span class="sr-sup-val" id="s2-val">—</span></div>
-        <div class="sr-row">S3: <span class="sr-sup-val" id="s3-val">—</span></div>
-      </div>
-    </section>
-
-    <!-- 7 International Sources Summary -->
-    <section class="card">
-      <div class="section-kicker">7 INTERNATIONAL SOURCES • GOLD CONSENSUS</div>
-      <div class="source-list">
-        <div class="source-item">
-          <div class="source-top"><span class="source-name">1. FXStreet</span><span class="badge badge-bear">Sell-on-Bounce</span></div>
-          <div class="source-desc">Support $3,600 (23.6% Fib), major floor $3,430. Hawkish Fed caps rallies.</div>
-        </div>
-        <div class="source-item">
-          <div class="source-top"><span class="source-name">2. FXEmpire (Technicals)</span><span class="badge badge-bear">Bearish</span></div>
-          <div class="source-desc">Pivot $3,659.43 | S1 $3,614.65 | R1 $3,705.22. Risk toward $3,590–$3,518.</div>
-        </div>
-        <div class="source-item">
-          <div class="source-top"><span class="source-name">3. Forex.com</span><span class="badge badge-bear">Cautious</span></div>
-          <div class="source-desc">Strong USD after core PPI +0.4%. Support $3,630–$3,677 under test.</div>
-        </div>
-        <div class="source-item">
-          <div class="source-top"><span class="source-name">4. Trading Economics</span><span class="badge badge-neutral">Neutral</span></div>
-          <div class="source-desc">87% odds of Jan Fed hike. End-of-quarter forecast at $3,706.98.</div>
-        </div>
-        <div class="source-item">
-          <div class="source-top"><span class="source-name">5. FX Leaders</span><span class="badge badge-bear">Bearish &lt; $3,845</span></div>
-          <div class="source-desc">Daily chart stalls below $3,845 pivot; break below $3,430 risks deeper drop.</div>
-        </div>
-        <div class="source-item">
-          <div class="source-top"><span class="source-name">6. InstaForex</span><span class="badge badge-bear">Bearish</span></div>
-          <div class="source-desc">Nearest support $3,650–$3,600 and resistance $3,750.</div>
-        </div>
-        <div class="source-item">
-          <div class="source-top"><span class="source-name">7. FXEmpire Macro</span><span class="badge badge-neutral">Mixed</span></div>
-          <div class="source-desc">RBA sold ~36t gold; China (+26t) &amp; Poland (+17t) continued buying.</div>
-        </div>
-      </div>
-    </section>
+<section class="card">
+  <h2>🌍 MARKET OVERVIEW</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>XAU/USD</h3>
+      <h2 id="XAUUSD">--</h2>
+      <p>Gold Price</p>
+    </div>
+    <div class="card">
+      <h3>BTC/USD</h3>
+      <h2 id="BTCUSD">--</h2>
+      <p>Bitcoin Price</p>
+    </div>
+    <div class="card">
+      <h3>ETH/USD</h3>
+      <h2 id="ETHUSD">--</h2>
+      <p>Ethereum Price</p>
+    </div>
+    <div class="card">
+      <h3>USOIL</h3>
+      <h2 id="USOIL">--</h2>
+      <p>Crude Oil Price</p>
+    </div>
+    <div class="card">
+      <h3>EUR/USD</h3>
+      <h2 id="EURUSD">--</h2>
+      <p>Forex Price</p>
+    </div>
+    <div class="card">
+      <h3>DXY</h3>
+      <h2>--</h2>
+      <p>Dollar Index</p>
+    </div>
   </div>
+</section>
 
-  <script>
-    const TWELVE_DATA_API_KEY = "4b67c3b2bf20491683f7743bf2cd72c9";
-    const FALLBACK_USOIL_CSV_URL = "";
+<section class="card">
+  <h2>🤖 AI SIGNAL CENTER</h2>
+  <div class="grid">
+    <div>
+      <h3>Market Signal</h3>
+      <h2 class="no-trade">NO TRADE</h2>
+      <p>Live signal calculation pending</p>
+    </div>
+    <div>
+      <h3>AI Score</h3>
+      <h2>-- / 100</h2>
+      <p>Confirmation pending</p>
+    </div>
+  </div>
+  <p>Entry: --</p>
+  <p>Stop Loss: --</p>
+  <p>Take Profit 1: --</p>
+  <p>Take Profit 2: --</p>
+  <p>Take Profit 3: --</p>
+</section>
 
-    let selectedAsset = "xauusd";
+<section class="card">
+  <h2>📊 TECHNICAL ANALYSIS</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>EMA 20 / 50 / 200</h3>
+      <p>Waiting for data</p>
+    </div>
+    <div class="card">
+      <h3>RSI 14</h3>
+      <p>--</p>
+    </div>
+    <div class="card">
+      <h3>MACD</h3>
+      <p>Waiting for data</p>
+    </div>
+    <div class="card">
+      <h3>ADX / ATR</h3>
+      <p>Waiting for data</p>
+    </div>
+  </div>
+</section>
 
-    const assets = {
-      xauusd: {
-        label: "XAUUSD GOLD (SPOT)",
-        short: "XAU/USD",
-        decimals: 2,
-        prefix: "$",
-        price: 3660.00,
-        high: 3705.22,
-        low: 3614.65,
-        bias: "RANGE / SELL-ON-BOUNCE",
-        catalyst: "Jan Fed Hike Odds (87%) vs Soft Global PMIs",
-        bullProb: 40,
-        bearProb: 60,
-        forecast: "Today Forecast (18 Dec 2026): Watch $3,614.65–$3,705.22 range around Pivot $3,659.96. Sell-on-bounce near resistance or support bounce with confirmation.",
-        expert: "Expert View: Hawkish Fed pricing and strong USD cap upside rallies unless buyers reclaim key resistance levels.",
-        history: [3642, 3655, 3648, 3664, 3658, 3660]
-      },
-      eurusd: {
-        label: "EUR/USD FOREX",
-        short: "EUR/USD",
-        decimals: 5,
-        prefix: "",
-        price: 1.07130,
-        high: 1.07480,
-        low: 1.06920,
-        bias: "BEARISH BELOW 1.07500",
-        catalyst: "Hawkish Fed Pricing vs Cautious ECB Outlook",
-        bullProb: 42,
-        bearProb: 58,
-        forecast: "Today Forecast (18 Dec 2026): Below 1.07500 keeps pressure on EUR/USD; watch support zones on dips and rejection near intraday highs.",
-        expert: "Expert View: Rate differentials favor USD firmness unless EUR breaks back above local resistance with momentum.",
-        history: [1.0731, 1.0726, 1.0722, 1.0719, 1.0717, 1.0713]
-      },
-      usoil: {
-        label: "USOIL (WTI CRUDE)",
-        short: "USOIL",
-        decimals: 2,
-        prefix: "$",
-        price: null,
-        high: 81.20,
-        low: 76.00,
-        bias: "VOLATILE / SUPPLY-RISK WATCH",
-        catalyst: "Middle East Shipping Risks vs Supply Surplus Views",
-        bullProb: 52,
-        bearProb: 48,
-        forecast: "Today Forecast (18 Dec 2026): Expect sharp swings around Persian Gulf headlines and inventory flows; manage risk tightly on spikes.",
-        expert: "Expert View: Geopolitical supply disruption risks support rebounds, while global supply expectations limit runaway trends without real outages.",
-        history: [76.2, 77.5, 78.1, 79.4, 80.2, 80.8]
-      },
-      btc: {
-        label: "BITCOIN (BTC/USD)",
-        short: "BTC/USD",
-        decimals: 2,
-        prefix: "$",
-        price: null,
-        high: null,
-        low: null,
-        bias: "KEY SUPPORT / RANGE WATCH",
-        catalyst: "Live Spot Feed (CoinGecko) • Risk Sentiment",
-        bullProb: 50,
-        bearProb: 50,
-        forecast: "Today Forecast (18 Dec 2026): Monitor live spot reaction at dynamic Pivot, S1, and R1 levels; wait for candle confirmation before breakout entries.",
-        expert: "Expert View: Market confidence and liquidity flows drive short-term swings—avoid over-leveraging during sudden spikes.",
-        history: []
-      },
-      eth: {
-        label: "ETHEREUM (ETH/USD)",
-        short: "ETH/USD",
-        decimals: 2,
-        prefix: "$",
-        price: null,
-        high: null,
-        low: null,
-        bias: "KEY SUPPORT / RANGE WATCH",
-        catalyst: "Live Spot Feed (CoinGecko) • ETH/BTC Correlation",
-        bullProb: 50,
-        bearProb: 50,
-        forecast: "Today Forecast (18 Dec 2026): Track ETH against live Pivot and S1/R1 levels while watching BTC direction for confirmation.",
-        expert: "Expert View: Keep stop-losses defined around structural swings as crypto liquidity shifts across sessions.",
-        history: []
-      }
-    };
+<section class="card">
+  <h2>🎯 SUPPORT / RESISTANCE / PIVOT</h2>
+  <div class="grid">
+    <div>
+      <h3>Strong Resistance</h3>
+      <p>R3: --</p>
+      <p>R2: --</p>
+      <p>R1: --</p>
+    </div>
+    <div>
+      <h3>Pivot Levels</h3>
+      <p>Daily Pivot: --</p>
+    </div>
+    <div>
+      <h3>Strong Support</h3>
+      <p>S1: --</p>
+      <p>S2: --</p>
+      <p>S3: --</p>
+    </div>
+  </div>
+</section>
 
-    const dxyState = {
-      price: 106.380,
-      history: [105.90, 106.10, 106.05, 106.28, 106.32, 106.38]
-    };
+<section class="card">
+  <h2>🧠 SMART MONEY CONCEPTS</h2>
+  <p>BOS: Waiting for data</p>
+  <p>CHoCH: Waiting for data</p>
+  <p>Liquidity Sweep: Waiting for data</p>
+  <p>Order Block: Waiting for data</p>
+  <p>Fair Value Gap: Waiting for data</p>
+</section>
 
-    function fmtAsset(val, asset) {
-      if (val === null || val === undefined || Number.isNaN(val)) return "N/A";
-      const num = val.toLocaleString("en-US", {
-        minimumFractionDigits: asset.decimals,
-        maximumFractionDigits: asset.decimals
-      });
-      return `${asset.prefix}${num}`;
-    }
+<section class="card">
+  <h2>🕒 MULTI TIMEFRAME</h2>
+  <div class="grid">
+    <div>4H: Pending</div>
+    <div>1H: Pending</div>
+    <div>15M: Pending</div>
+    <div>5M: Pending</div>
+  </div>
+</section>
 
-    function updateBDTDate() {
-      const bdt = new Intl.DateTimeFormat("en-GB", {
-        timeZone: "Asia/Dhaka",
-        day: "2-digit",
-        month: "short",
-        year: "numeric"
-      }).format(new Date()).toUpperCase();
-      document.getElementById("bdt-subtitle").textContent = `LIVE DASHBOARD • ${bdt} (BDT)`;
-    }
+<section class="card">
+  <h2>🛡️ RISK MANAGEMENT</h2>
+  <p>Trading Mode: Conservative</p>
+  <p>Risk Per Trade: 2%</p>
+  <p>Signal: Strong + Normal</p>
+  <p>Maximum Risk: 2%</p>
+</section>
 
-    function flashEl(elId, isUp) {
-      const el = document.getElementById(elId);
-      if (!el) return;
-      const cls = isUp ? "flash-up" : "flash-down";
-      el.classList.remove("flash-up", "flash-down");
-      void el.offsetWidth;
-      el.classList.add(cls);
-      setTimeout(() => el.classList.remove(cls), 850);
-    }
+<section class="card">
+  <h2>📰 NEWS & ECONOMIC CALENDAR</h2>
+  <p>Live news connection pending</p>
+  <p>Events: CPI | NFP | FOMC</p>
+</section>
 
-    function renderSparkline(svgId, values, strokeColor) {
-      const svg = document.getElementById(svgId);
-      if (!svg || !values || values.length < 2) return;
-      const min = Math.min(...values);
-      const max = Math.max(...values);
-      const span = max - min || 1;
-      const pts = values.map((v, idx) => {
-        const x = 6 + (idx / (values.length - 1)) * 168;
-        const y = 42 - ((v - min) / span) * 34;
-        return `${x.toFixed(1)},${y.toFixed(1)}`;
-      }).join(" ");
-      svg.innerHTML = `<polyline fill="none" stroke="${strokeColor}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="${pts}" />`;
-    }
+<section class="card">
+  <h2>📒 TRADE JOURNAL</h2>
+  <p>Trade history connection pending</p>
+  <p>Performance: Not calculated</p>
+</section>
 
-    function renderActiveAsset() {
-      const a = assets[selectedAsset];
-      document.getElementById("active-label").textContent = a.label;
-      document.getElementById("active-price").textContent = a.price !== null ? fmtAsset(a.price, a) : "Loading...";
-      document.getElementById("setup-kicker").textContent = `AI PREDICTION & TRADE SETUP — ${a.short}`;
-      document.getElementById("bias-text").textContent = a.bias;
-      document.getElementById("catalyst-text").textContent = a.catalyst;
-      document.getElementById("bull-prob").textContent = `${a.bullProb}%`;
-      document.getElementById("bear-prob").textContent = `${a.bearProb}%`;
+<section class="card">
+  <h2>⚙️ API SETTINGS</h2>
+  <label>Cloudflare Worker URL</label>
+  <input id="apiUrl" type="url"
+    placeholder="https://your-worker.workers.dev">
+  <button onclick="saveAPI()">SAVE API URL</button>
+  <p>Keep your Twelve Data API key secret in Cloudflare.</p>
+</section>
 
-      document.getElementById("today-forecast-title").textContent = `Today Forecast — ${a.short}`;
-      document.getElementById("today-forecast-text").textContent = a.forecast;
-      document.getElementById("expert-opinion-text").textContent = a.expert;
+<footer class="card">
+  <p>AI GOLD MASTER V9.0</p>
+  <p>Professional Multi-Market Dashboard</p>
+  <p>Data must be verified before trading.</p>
+</footer>
 
-      if (a.history.length >= 2) {
-        renderSparkline("active-spark", a.history, "#f5b942");
-      }
+<script src="app.js"></script>
+<script>
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("service-worker.js");
+}
+</script>
 
-      const close = a.price ?? (a.history.length ? a.history[a.history.length - 1] : null);
-      if (close === null) return;
-
-      const high = a.high ?? close * 1.012;
-      const low = a.low ?? close * 0.988;
-      const p = (high + low + close) / 3;
-      const r1 = 2 * p - low;
-      const s1 = 2 * p - high;
-      const r2 = p + (high - low);
-      const s2 = p - (high - low);
-      const r3 = high + 2 * (p - low);
-      const s3 = low - 2 * (high - p);
-      const range = Math.max(high - low, close * 0.005);
-
-      document.getElementById("active-range").textContent = `Range: ${fmtAsset(low, a)} – ${fmtAsset(high, a)}`;
-      document.getElementById("pivot-display").textContent = `Pivot Point: ${fmtAsset(p, a)}`;
-      document.getElementById("piv-val").textContent = fmtAsset(p, a);
-      document.getElementById("r1-val").textContent = fmtAsset(r1, a);
-      document.getElementById("r2-val").textContent = fmtAsset(r2, a);
-      document.getElementById("r3-val").textContent = fmtAsset(r3, a);
-      document.getElementById("s1-val").textContent = fmtAsset(s1, a);
-      document.getElementById("s2-val").textContent = fmtAsset(s2, a);
-      document.getElementById("s3-val").textContent = fmtAsset(s3, a);
-      document.getElementById("pdh-val").textContent = fmtAsset(high, a);
-
-      document.getElementById("buy-entry").innerHTML = `${fmtAsset(s1, a)} –<br />${fmtAsset(s1 + range * 0.2, a)}`;
-      document.getElementById("buy-sl").textContent = fmtAsset(s1 - range * 0.25, a);
-      document.getElementById("buy-tp").innerHTML = `${fmtAsset(p, a)} / ${fmtAsset(r1, a)} /<br />${fmtAsset(r2, a)}`;
-
-      document.getElementById("sell-entry").innerHTML = `${fmtAsset(r1 - range * 0.15, a)} –<br />${fmtAsset(r1 + range * 0.05, a)}`;
-      document.getElementById("sell-sl").textContent = fmtAsset(r1 + range * 0.25, a);
-      document.getElementById("sell-tp").innerHTML = `${fmtAsset(p, a)} / ${fmtAsset(s1, a)} /<br />${fmtAsset(s2, a)}`;
-    }
-
-    function selectAsset(key) {
-      selectedAsset = key;
-      document.querySelectorAll(".asset-pill").forEach(btn => btn.classList.remove("active"));
-      document.getElementById(`pill-${key}`)?.classList.add("active");
-      renderActiveAsset();
-    }
-
-    function applyPriceUpdate(key, newPrice) {
-      const a = assets[key];
-      if (!a || typeof newPrice !== "number" || Number.isNaN(newPrice)) return;
-      const old = a.price;
-      a.price = newPrice;
-      a.high = a.high === null ? newPrice * 1.012 : Math.max(a.high, newPrice);
-      a.low = a.low === null ? newPrice * 0.988 : Math.min(a.low, newPrice);
-      a.history = [...a.history.slice(-5), newPrice];
-
-      const miniEl = document.getElementById(`mini-${key}`);
-      if (miniEl) miniEl.textContent = fmtAsset(newPrice, a);
-
-      if (old !== null && newPrice !== old) {
-        flashEl(`pill-${key}`, newPrice > old);
-        if (selectedAsset === key) flashEl("card-active", newPrice > old);
-      }
-
-      if (selectedAsset === key) renderActiveAsset();
-    }
-
-    async function fetchCoinGecko() {
-      try {
-        const res = await fetch("https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum&vs_currencies=usd", { cache: "no-store" });
-        if (!res.ok) return;
-        const data = await res.json();
-        if (data.bitcoin?.usd) applyPriceUpdate("btc", Number(data.bitcoin.usd));
-        if (data.ethereum?.usd) applyPriceUpdate("eth", Number(data.ethereum.usd));
-      } catch (e) {
-        console.error("CoinGecko error:", e);
-      }
-    }
-
-    async function fetchFallbackOil() {
-      if (!FALLBACK_USOIL_CSV_URL) return null;
-      try {
-        const res = await fetch(FALLBACK_USOIL_CSV_URL, { cache: "no-store" });
-        if (!res.ok) return null;
-        const text = await res.text();
-        const match = text.match(/[-+]?\d*\.?\d+/);
-        return match ? parseFloat(match[0]) : null;
-      } catch {
-        return null;
-      }
-    }
-
-    async function fetchTwelveData() {
-      if (!TWELVE_DATA_API_KEY || TWELVE_DATA_API_KEY === "YOUR_TWELVEDATA_API_KEY") return;
-      try {
-        const url = `https://api.twelvedata.com/price?symbol=XAU/USD,EUR/USD,WTI/USD,DXY&apikey=${encodeURIComponent(TWELVE_DATA_API_KEY)}`;
-        const res = await fetch(url, { cache: "no-store" });
-        if (!res.ok) return;
-        const data = await res.json();
-        if (data.code === 429 || data.status === "error") return;
-
-        const g = data["XAU/USD"]?.price;
-        const e = data["EUR/USD"]?.price;
-        const o = data["WTI/USD"]?.price;
-        const d = data["DXY"]?.price;
-
-        if (g) applyPriceUpdate("xauusd", parseFloat(g));
-        if (e) applyPriceUpdate("eurusd", parseFloat(e));
-
-        if (o && !Number.isNaN(parseFloat(o))) {
-          applyPriceUpdate("usoil", parseFloat(o));
-        } else {
-          const fb = await fetchFallbackOil();
-          if (fb !== null && !Number.isNaN(fb)) {
-            applyPriceUpdate("usoil", fb);
-          } else if (assets.usoil.price === null) {
-            document.getElementById("mini-usoil").textContent = "CSV Needed";
-          }
-        }
-
-        if (d && !Number.isNaN(parseFloat(d))) {
-          const newDxy = parseFloat(d);
-          if (newDxy !== dxyState.price) flashEl("card-dxy", newDxy > dxyState.price);
-          dxyState.price = newDxy;
-          dxyState.history = [...dxyState.history.slice(-5), newDxy];
-          document.getElementById("dxy-price").textContent = newDxy.toFixed(3);
-          renderSparkline("dxy-spark", dxyState.history, newDxy >= dxyState.history[0] ? "#22c55e" : "#f43f5e");
-        }
-      } catch (err) {
-        console.error("TwelveData error:", err);
-      }
-    }
-
-    function syncAll() {
-      updateBDTDate();
-      fetchCoinGecko();
-      fetchTwelveData();
-    }
-
-    document.getElementById("refresh-btn").addEventListener("click", syncAll);
-    renderSparkline("dxy-spark", dxyState.history, "#22c55e");
-    renderActiveAsset();
-    syncAll();
-    setInterval(syncAll, 20000);
-  </script>
 </body>
 </html>
